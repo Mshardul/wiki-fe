@@ -201,7 +201,7 @@ body.distraction-free .distraction-free-exit-btn {
   display: none;
 }
 body.sticky-header-visible .article-find {
-  top: calc(var(--topbar-h) + var(--s8));
+  top: calc(var(--topbar-h) + var(--sticky-header-h, 44px) + var(--s3));
 }
 .article-find-input {
   font: inherit;

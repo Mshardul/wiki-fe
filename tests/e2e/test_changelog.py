@@ -109,8 +109,9 @@ def test_changelog_entry_without_backtick_filename_still_renders(page, base_url)
 
 def test_changelog_link_click_navigates_to_article(page, base_url):
     _open_changelog(page, base_url)
-    page.wait_for_selector(".changelog-file-link", timeout=5_000)
+    link = page.locator(".changelog-file-link", has_text="components/caching.md").first
+    link.wait_for(timeout=5_000)
 
-    page.locator(".changelog-file-link").first.click()
+    link.click()
     page.wait_for_selector("#markdown-body", timeout=10_000)
     assert "/changelog/" not in page.url

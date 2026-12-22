@@ -497,12 +497,13 @@ def test_filter_chips_unread_only_excludes_completed(wiki_page):
     _open_search(wiki_page)
     wiki_page.fill(".gsearch-input", "hash table")
     wiki_page.wait_for_selector(".gsearch-result", timeout=8_000)
+    titles = ".gsearch-result-title"
+    assert "Hash Table" in wiki_page.locator(titles).all_text_contents()
     _chip(wiki_page, "Unread").click()
     wiki_page.wait_for_function(
-        "() => document.querySelectorAll('.gsearch-result').length === 0",
+        "() => ![...document.querySelectorAll('.gsearch-result-title')].some(e => e.textContent === 'Hash Table')",
         timeout=5_000,
     )
-    assert wiki_page.locator(".gsearch-result").count() == 0
 
 
 def test_filter_chips_active_state_announced(wiki_page):

@@ -21,7 +21,7 @@ def _scroll_key(page):
 # ── Scroll position persistence ────────────────────────────────────
 
 
-def test_scroll_position_saved_and_restored(page, base_url):
+def test_saved_scroll_offered_via_resume_chip_not_auto_applied(page, base_url):
     _article(page, base_url)
     key = _scroll_key(page)
     page.evaluate("(k) => localStorage.setItem(k, '600')", key)
@@ -30,6 +30,10 @@ def test_scroll_position_saved_and_restored(page, base_url):
     page.wait_for_selector(".index-main", timeout=5_000)
     _article(page, base_url)
 
+    page.wait_for_selector(".resume-chip-jump", timeout=3_000)
+    assert page.evaluate("() => window.scrollY") < 100, "saved offset must not auto-scroll"
+
+    page.locator(".resume-chip-jump").click()
     page.wait_for_function("() => window.scrollY > 100", timeout=3_000)
 
 
