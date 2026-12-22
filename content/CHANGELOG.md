@@ -9,6 +9,11 @@ All notable changes to wiki articles. Filter by filename to track updates to a s
 - `filename.md` - what changed (new article / new section: "Section Name" / expanded: "Section Name" / new stub: "Topic")
 ```
 
+## 2026-12-19
+- `system-design/reading-notes/hld/*.md` - new articles: HLD reading notes from external study plan (moved from private, 37 files, 6 stubs)
+- `system-design/index.md` - new section: "Reading Notes: HLD"
+- `system-design/reading-notes/hld/*.md` - restructured headings across all notes (no body text changes); `caching-invalidation.md` renamed to `cache-invalidation.md`, caching strategies and metrics moved into `caching.md`, round trips and human threshold moved into `latency.md`
+
 ## 2026-11-04
 - `system-design/hld/hld-questions/q1-url-shortener.md` - new article: HLD interview walkthrough, URL shortener
 - `system-design/hld/hld-questions/q2-news-feed.md` - new article: HLD interview walkthrough, news feed (Twitter)

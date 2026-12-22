@@ -339,6 +339,239 @@
       ]
     },
     {
+      "heading": "Reading Notes: HLD",
+      "cards": [
+        {
+          "title": "Study Plan Overview",
+          "path": "./content/system-design/reading-notes/hld/README.md",
+          "slug": "README",
+          "description": "Entry page for the 6-week plan notes and its reading flow"
+        },
+        {
+          "title": "Interview Framework",
+          "path": "./content/system-design/reading-notes/hld/interview-framework.md",
+          "slug": "interview-framework",
+          "description": "Seven-step HLD interview pacing for a 45-minute round"
+        },
+        {
+          "title": "Back of the Envelope Estimation",
+          "path": "./content/system-design/reading-notes/hld/back-of-the-envelope-estimation.md",
+          "slug": "back-of-the-envelope-estimation",
+          "description": "Latency numbers, powers of 2, time conversion, estimate chain"
+        },
+        {
+          "title": "Non-Functional Requirements",
+          "path": "./content/system-design/reading-notes/hld/non-functional-requirements.md",
+          "slug": "non-functional-requirements",
+          "description": "Scalability, availability, reliability, latency, throughput, consistency, durability"
+        },
+        {
+          "title": "Trade-Offs Decision Guide",
+          "path": "./content/system-design/reading-notes/hld/trade-offs-decision-guide.md",
+          "slug": "trade-offs-decision-guide",
+          "description": "Strong vs eventual, sync vs async, push vs pull, monolith vs microservices"
+        },
+        {
+          "title": "System Design Heuristic",
+          "path": "./content/system-design/reading-notes/hld/system-design-heuristic.md",
+          "slug": "system-design-heuristic",
+          "description": "Problem-to-fix lookup table"
+        },
+        {
+          "title": "Latency",
+          "path": "./content/system-design/reading-notes/hld/latency.md",
+          "slug": "latency",
+          "description": "Round trips, human threshold, twelve ways to cut latency"
+        },
+        {
+          "title": "Scalability",
+          "path": "./content/system-design/reading-notes/hld/scalability.md",
+          "slug": "scalability",
+          "description": "Scaling techniques and principles"
+        },
+        {
+          "title": "Horizontal Scalability",
+          "path": "./content/system-design/reading-notes/hld/horizontal-scalability.md",
+          "slug": "horizontal-scalability",
+          "description": "Adding more servers (stub)"
+        },
+        {
+          "title": "Vertical Scalability",
+          "path": "./content/system-design/reading-notes/hld/vertical-scalability.md",
+          "slug": "vertical-scalability",
+          "description": "Adding resources to one server (stub)"
+        },
+        {
+          "title": "Caching",
+          "path": "./content/system-design/reading-notes/hld/caching.md",
+          "slug": "caching",
+          "description": "Where caches live, read and write strategies, sizing by miss rate, metrics, failure modes"
+        },
+        {
+          "title": "Cache Eviction",
+          "path": "./content/system-design/reading-notes/hld/cache-eviction.md",
+          "slug": "cache-eviction",
+          "description": "LRU, LFU, FIFO, random"
+        },
+        {
+          "title": "Cache Invalidation",
+          "path": "./content/system-design/reading-notes/hld/cache-invalidation.md",
+          "slug": "cache-invalidation",
+          "description": "Purge, refresh, ban, TTL expiration, stale-while-revalidate"
+        },
+        {
+          "title": "Content Delivery Network (CDN)",
+          "path": "./content/system-design/reading-notes/hld/content-delivery-network.md",
+          "slug": "content-delivery-network",
+          "description": "PoPs, routing, push vs pull, offload sizing"
+        },
+        {
+          "title": "CDN Network Topologies",
+          "path": "./content/system-design/reading-notes/hld/cdn-network-topologies.md",
+          "slug": "cdn-network-topologies",
+          "description": "Flat, hierarchical, mesh, hybrid"
+        },
+        {
+          "title": "Load Balancing",
+          "path": "./content/system-design/reading-notes/hld/load-balancing.md",
+          "slug": "load-balancing",
+          "description": "Health checks, session persistence, N-1 capacity planning"
+        },
+        {
+          "title": "Load Balancing Algorithms",
+          "path": "./content/system-design/reading-notes/hld/load-balancing-algorithms.md",
+          "slug": "load-balancing-algorithms",
+          "description": "Static and dynamic algorithms compared"
+        },
+        {
+          "title": "Types of Load Balancers",
+          "path": "./content/system-design/reading-notes/hld/load-balancer-types.md",
+          "slug": "load-balancer-types",
+          "description": "Hardware, software, cloud, DNS, L4 vs L7, anycast"
+        },
+        {
+          "title": "Reverse Proxy",
+          "path": "./content/system-design/reading-notes/hld/reverse-proxy.md",
+          "slug": "reverse-proxy",
+          "description": "Definition only (stub)"
+        },
+        {
+          "title": "Rate Limiter",
+          "path": "./content/system-design/reading-notes/hld/rate-limiter.md",
+          "slug": "rate-limiter",
+          "description": "Rate and burst, distributed limiting, failure modes"
+        },
+        {
+          "title": "Rate Limiting Algorithms",
+          "path": "./content/system-design/reading-notes/hld/rate-limiting-algorithms.md",
+          "slug": "rate-limiting-algorithms",
+          "description": "Token bucket, leaky bucket, fixed and sliding windows"
+        },
+        {
+          "title": "Message Queue",
+          "path": "./content/system-design/reading-notes/hld/message-queue.md",
+          "slug": "message-queue",
+          "description": "Delivery guarantees, backlog sizing, poison messages"
+        },
+        {
+          "title": "Replication",
+          "path": "./content/system-design/reading-notes/hld/replication.md",
+          "slug": "replication",
+          "description": "Replication lag, failover, reading from followers"
+        },
+        {
+          "title": "Replication Methods",
+          "path": "./content/system-design/reading-notes/hld/replication-methods.md",
+          "slug": "replication-methods",
+          "description": "Synchronous, asynchronous, semi-synchronous"
+        },
+        {
+          "title": "Replication Models",
+          "path": "./content/system-design/reading-notes/hld/replication-models.md",
+          "slug": "replication-models",
+          "description": "Single leader, multi leader, leaderless"
+        },
+        {
+          "title": "Partitioning",
+          "path": "./content/system-design/reading-notes/hld/partitioning.md",
+          "slug": "partitioning",
+          "description": "Horizontal vs vertical partitioning"
+        },
+        {
+          "title": "Partitioning Methods",
+          "path": "./content/system-design/reading-notes/hld/partitioning-methods.md",
+          "slug": "partitioning-methods",
+          "description": "Empty (stub)"
+        },
+        {
+          "title": "Sharding",
+          "path": "./content/system-design/reading-notes/hld/sharding.md",
+          "slug": "sharding",
+          "description": "Shard count, shard key, hot shards, resharding"
+        },
+        {
+          "title": "Sharding Strategies",
+          "path": "./content/system-design/reading-notes/hld/sharding-strategies.md",
+          "slug": "sharding-strategies",
+          "description": "Range, hash, consistent, directory, geo"
+        },
+        {
+          "title": "Database Sharding",
+          "path": "./content/system-design/reading-notes/hld/database-sharding.md",
+          "slug": "database-sharding",
+          "description": "Why sharding, routing layer, logical vs physical shards"
+        },
+        {
+          "title": "Consistent Hashing",
+          "path": "./content/system-design/reading-notes/hld/consistent-hashing.md",
+          "slug": "consistent-hashing",
+          "description": "Hash ring, virtual nodes, keys moved on resize"
+        },
+        {
+          "title": "Consistency Models",
+          "path": "./content/system-design/reading-notes/hld/consistency-models.md",
+          "slug": "consistency-models",
+          "description": "Linearizable to eventual, anomalies, replication lag fixes"
+        },
+        {
+          "title": "CAP Theorem",
+          "path": "./content/system-design/reading-notes/hld/cap-theorem.md",
+          "slug": "cap-theorem",
+          "description": "CP vs AP, choosing per operation"
+        },
+        {
+          "title": "PACELC Theorem",
+          "path": "./content/system-design/reading-notes/hld/pacelc-theorem.md",
+          "slug": "pacelc-theorem",
+          "description": "Latency vs consistency in normal operation, system classification"
+        },
+        {
+          "title": "Database Indexing",
+          "path": "./content/system-design/reading-notes/hld/database-indexing.md",
+          "slug": "database-indexing",
+          "description": "B-tree lookups, selectivity, composite and clustered indexes"
+        },
+        {
+          "title": "Database Indexes Data Structures",
+          "path": "./content/system-design/reading-notes/hld/database-indexes-data-structures.md",
+          "slug": "database-indexes-data-structures",
+          "description": "B-tree, hash, bitmap, R-tree, GIN, GiST"
+        },
+        {
+          "title": "B-Tree",
+          "path": "./content/system-design/reading-notes/hld/b-tree.md",
+          "slug": "b-tree",
+          "description": "Empty (stub)"
+        },
+        {
+          "title": "Sources",
+          "path": "./content/system-design/reading-notes/hld/sources.md",
+          "slug": "sources",
+          "description": "Empty (stub)"
+        }
+      ]
+    },
+    {
       "heading": "Learning Paths",
       "cards": [
         {

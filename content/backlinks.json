@@ -4250,5 +4250,207 @@
       "title": "Distributed Depth",
       "path": "./content/system-design/paths/distributed-depth.md"
     }
+  ],
+  "./content/system-design/reading-notes/hld/b-tree.md": [
+    {
+      "title": "Database Indexing",
+      "path": "./content/system-design/reading-notes/hld/database-indexing.md"
+    }
+  ],
+  "./content/system-design/reading-notes/hld/back-of-the-envelope-estimation.md": [
+    {
+      "title": "Study Plan Overview",
+      "path": "./content/system-design/reading-notes/hld/README.md"
+    }
+  ],
+  "./content/system-design/reading-notes/hld/cache-eviction.md": [
+    {
+      "title": "Caching",
+      "path": "./content/system-design/reading-notes/hld/caching.md"
+    }
+  ],
+  "./content/system-design/reading-notes/hld/cache-invalidation.md": [
+    {
+      "title": "Content Delivery Network (CDN)",
+      "path": "./content/system-design/reading-notes/hld/content-delivery-network.md"
+    }
+  ],
+  "./content/system-design/reading-notes/hld/caching.md": [
+    {
+      "title": "Study Plan Overview",
+      "path": "./content/system-design/reading-notes/hld/README.md"
+    },
+    {
+      "title": "Latency",
+      "path": "./content/system-design/reading-notes/hld/latency.md"
+    },
+    {
+      "title": "Scalability",
+      "path": "./content/system-design/reading-notes/hld/scalability.md"
+    },
+    {
+      "title": "Content Delivery Network (CDN)",
+      "path": "./content/system-design/reading-notes/hld/content-delivery-network.md"
+    },
+    {
+      "title": "Sharding",
+      "path": "./content/system-design/reading-notes/hld/sharding.md"
+    }
+  ],
+  "./content/system-design/reading-notes/hld/cap-theorem.md": [
+    {
+      "title": "PACELC Theorem",
+      "path": "./content/system-design/reading-notes/hld/pacelc-theorem.md"
+    }
+  ],
+  "./content/system-design/reading-notes/hld/cdn-network-topologies.md": [
+    {
+      "title": "Content Delivery Network (CDN)",
+      "path": "./content/system-design/reading-notes/hld/content-delivery-network.md"
+    }
+  ],
+  "./content/system-design/reading-notes/hld/consistent-hashing.md": [
+    {
+      "title": "Sharding Strategies",
+      "path": "./content/system-design/reading-notes/hld/sharding-strategies.md"
+    }
+  ],
+  "./content/system-design/reading-notes/hld/database-indexes-data-structures.md": [
+    {
+      "title": "Database Indexing",
+      "path": "./content/system-design/reading-notes/hld/database-indexing.md"
+    }
+  ],
+  "./content/system-design/reading-notes/hld/horizontal-scalability.md": [
+    {
+      "title": "Scalability",
+      "path": "./content/system-design/reading-notes/hld/scalability.md"
+    }
+  ],
+  "./content/system-design/reading-notes/hld/interview-framework.md": [
+    {
+      "title": "Study Plan Overview",
+      "path": "./content/system-design/reading-notes/hld/README.md"
+    }
+  ],
+  "./content/system-design/reading-notes/hld/latency.md": [
+    {
+      "title": "Scalability",
+      "path": "./content/system-design/reading-notes/hld/scalability.md"
+    }
+  ],
+  "./content/system-design/reading-notes/hld/load-balancing-algorithms.md": [
+    {
+      "title": "Scalability",
+      "path": "./content/system-design/reading-notes/hld/scalability.md"
+    },
+    {
+      "title": "Load Balancing",
+      "path": "./content/system-design/reading-notes/hld/load-balancing.md"
+    }
+  ],
+  "./content/system-design/reading-notes/hld/load-balancing.md": [
+    {
+      "title": "Latency",
+      "path": "./content/system-design/reading-notes/hld/latency.md"
+    },
+    {
+      "title": "Load Balancing Algorithms",
+      "path": "./content/system-design/reading-notes/hld/load-balancing-algorithms.md"
+    },
+    {
+      "title": "Types of Load Balancers",
+      "path": "./content/system-design/reading-notes/hld/load-balancer-types.md"
+    }
+  ],
+  "./content/system-design/reading-notes/hld/message-queue.md": [
+    {
+      "title": "Latency",
+      "path": "./content/system-design/reading-notes/hld/latency.md"
+    }
+  ],
+  "./content/system-design/reading-notes/hld/non-functional-requirements.md": [
+    {
+      "title": "Study Plan Overview",
+      "path": "./content/system-design/reading-notes/hld/README.md"
+    }
+  ],
+  "./content/system-design/reading-notes/hld/pacelc-theorem.md": [
+    {
+      "title": "CAP Theorem",
+      "path": "./content/system-design/reading-notes/hld/cap-theorem.md"
+    }
+  ],
+  "./content/system-design/reading-notes/hld/partitioning.md": [
+    {
+      "title": "Sharding",
+      "path": "./content/system-design/reading-notes/hld/sharding.md"
+    }
+  ],
+  "./content/system-design/reading-notes/hld/rate-limiting-algorithms.md": [
+    {
+      "title": "Rate Limiter",
+      "path": "./content/system-design/reading-notes/hld/rate-limiter.md"
+    }
+  ],
+  "./content/system-design/reading-notes/hld/replication-methods.md": [
+    {
+      "title": "Replication",
+      "path": "./content/system-design/reading-notes/hld/replication.md"
+    }
+  ],
+  "./content/system-design/reading-notes/hld/replication-models.md": [
+    {
+      "title": "Replication",
+      "path": "./content/system-design/reading-notes/hld/replication.md"
+    }
+  ],
+  "./content/system-design/reading-notes/hld/reverse-proxy.md": [
+    {
+      "title": "Load Balancing",
+      "path": "./content/system-design/reading-notes/hld/load-balancing.md"
+    }
+  ],
+  "./content/system-design/reading-notes/hld/scalability.md": [
+    {
+      "title": "Horizontal Scalability",
+      "path": "./content/system-design/reading-notes/hld/horizontal-scalability.md"
+    }
+  ],
+  "./content/system-design/reading-notes/hld/sharding-strategies.md": [
+    {
+      "title": "Sharding",
+      "path": "./content/system-design/reading-notes/hld/sharding.md"
+    }
+  ],
+  "./content/system-design/reading-notes/hld/sharding.md": [
+    {
+      "title": "Scalability",
+      "path": "./content/system-design/reading-notes/hld/scalability.md"
+    },
+    {
+      "title": "Replication",
+      "path": "./content/system-design/reading-notes/hld/replication.md"
+    },
+    {
+      "title": "Partitioning",
+      "path": "./content/system-design/reading-notes/hld/partitioning.md"
+    }
+  ],
+  "./content/system-design/reading-notes/hld/trade-offs-decision-guide.md": [
+    {
+      "title": "Study Plan Overview",
+      "path": "./content/system-design/reading-notes/hld/README.md"
+    }
+  ],
+  "./content/system-design/reading-notes/hld/vertical-scalability.md": [
+    {
+      "title": "Latency",
+      "path": "./content/system-design/reading-notes/hld/latency.md"
+    },
+    {
+      "title": "Scalability",
+      "path": "./content/system-design/reading-notes/hld/scalability.md"
+    }
   ]
 }

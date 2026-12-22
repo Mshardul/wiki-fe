@@ -27,6 +27,19 @@ describe("extractLinks", () => {
   });
 });
 
+describe("extractLinks external hrefs", () => {
+  it("ignores scheme and protocol-relative links even when they end in .md", () => {
+    const md = [
+      "[gh](https://github.com/org/repo/blob/main/plan.md)",
+      "[mail](mailto:a@b.md)",
+      "[proto](//cdn.example.com/x.md)",
+      "[local](./a.md)",
+    ].join("\n\n");
+    const links = extractLinks("content/dsa/patterns/self.md", md);
+    expect(links.map((l) => l.target)).toEqual(["content/dsa/patterns/a.md"]);
+  });
+});
+
 describe("validateLinks", () => {
   const SRC = "lib/content/fixtures/links-source.md";
   const TARGET = "lib/content/fixtures/links-target.md";

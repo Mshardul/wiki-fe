@@ -93,6 +93,53 @@ Step-by-step answers to classic HLD questions, in the order an interview runs: s
 
 ---
 
+## Reading Notes: HLD
+
+Notes from external HLD articles and courses, kept in the order they were read. Some pages are still stubs.
+
+| Note | Description |
+| --- | --- |
+| [Study Plan Overview](./reading-notes/hld/README.md) | Entry page for the 6-week plan notes and its reading flow |
+| [Interview Framework](./reading-notes/hld/interview-framework.md) | Seven-step HLD interview pacing for a 45-minute round |
+| [Back of the Envelope Estimation](./reading-notes/hld/back-of-the-envelope-estimation.md) | Latency numbers, powers of 2, time conversion, estimate chain |
+| [Non-Functional Requirements](./reading-notes/hld/non-functional-requirements.md) | Scalability, availability, reliability, latency, throughput, consistency, durability |
+| [Trade-Offs Decision Guide](./reading-notes/hld/trade-offs-decision-guide.md) | Strong vs eventual, sync vs async, push vs pull, monolith vs microservices |
+| [System Design Heuristic](./reading-notes/hld/system-design-heuristic.md) | Problem-to-fix lookup table |
+| [Latency](./reading-notes/hld/latency.md) | Round trips, human threshold, twelve ways to cut latency |
+| [Scalability](./reading-notes/hld/scalability.md) | Scaling techniques and principles |
+| [Horizontal Scalability](./reading-notes/hld/horizontal-scalability.md) | Adding more servers (stub) |
+| [Vertical Scalability](./reading-notes/hld/vertical-scalability.md) | Adding resources to one server (stub) |
+| [Caching](./reading-notes/hld/caching.md) | Where caches live, read and write strategies, sizing by miss rate, metrics, failure modes |
+| [Cache Eviction](./reading-notes/hld/cache-eviction.md) | LRU, LFU, FIFO, random |
+| [Cache Invalidation](./reading-notes/hld/cache-invalidation.md) | Purge, refresh, ban, TTL expiration, stale-while-revalidate |
+| [Content Delivery Network (CDN)](./reading-notes/hld/content-delivery-network.md) | PoPs, routing, push vs pull, offload sizing |
+| [CDN Network Topologies](./reading-notes/hld/cdn-network-topologies.md) | Flat, hierarchical, mesh, hybrid |
+| [Load Balancing](./reading-notes/hld/load-balancing.md) | Health checks, session persistence, N-1 capacity planning |
+| [Load Balancing Algorithms](./reading-notes/hld/load-balancing-algorithms.md) | Static and dynamic algorithms compared |
+| [Types of Load Balancers](./reading-notes/hld/load-balancer-types.md) | Hardware, software, cloud, DNS, L4 vs L7, anycast |
+| [Reverse Proxy](./reading-notes/hld/reverse-proxy.md) | Definition only (stub) |
+| [Rate Limiter](./reading-notes/hld/rate-limiter.md) | Rate and burst, distributed limiting, failure modes |
+| [Rate Limiting Algorithms](./reading-notes/hld/rate-limiting-algorithms.md) | Token bucket, leaky bucket, fixed and sliding windows |
+| [Message Queue](./reading-notes/hld/message-queue.md) | Delivery guarantees, backlog sizing, poison messages |
+| [Replication](./reading-notes/hld/replication.md) | Replication lag, failover, reading from followers |
+| [Replication Methods](./reading-notes/hld/replication-methods.md) | Synchronous, asynchronous, semi-synchronous |
+| [Replication Models](./reading-notes/hld/replication-models.md) | Single leader, multi leader, leaderless |
+| [Partitioning](./reading-notes/hld/partitioning.md) | Horizontal vs vertical partitioning |
+| [Partitioning Methods](./reading-notes/hld/partitioning-methods.md) | Empty (stub) |
+| [Sharding](./reading-notes/hld/sharding.md) | Shard count, shard key, hot shards, resharding |
+| [Sharding Strategies](./reading-notes/hld/sharding-strategies.md) | Range, hash, consistent, directory, geo |
+| [Database Sharding](./reading-notes/hld/database-sharding.md) | Why sharding, routing layer, logical vs physical shards |
+| [Consistent Hashing](./reading-notes/hld/consistent-hashing.md) | Hash ring, virtual nodes, keys moved on resize |
+| [Consistency Models](./reading-notes/hld/consistency-models.md) | Linearizable to eventual, anomalies, replication lag fixes |
+| [CAP Theorem](./reading-notes/hld/cap-theorem.md) | CP vs AP, choosing per operation |
+| [PACELC Theorem](./reading-notes/hld/pacelc-theorem.md) | Latency vs consistency in normal operation, system classification |
+| [Database Indexing](./reading-notes/hld/database-indexing.md) | B-tree lookups, selectivity, composite and clustered indexes |
+| [Database Indexes Data Structures](./reading-notes/hld/database-indexes-data-structures.md) | B-tree, hash, bitmap, R-tree, GIN, GiST |
+| [B-Tree](./reading-notes/hld/b-tree.md) | Empty (stub) |
+| [Sources](./reading-notes/hld/sources.md) | Empty (stub) |
+
+---
+
 ## Learning Paths
 
 Structured sequences through the vertical - pick one, work it in order, track completion per article.

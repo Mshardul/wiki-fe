@@ -3,6 +3,9 @@ import { posix } from "node:path";
 
 const LINK_RE = /\[[^\]]*\]\(([^)#]+\.md)(#[^)]*)?\)/g;
 
+// A scheme (https:, mailto:) or protocol-relative // prefix marks a link as external, even when it ends in .md.
+const EXTERNAL_RE = /^(?:[a-z][a-z0-9+.-]*:|\/\/)/i;
+
 export interface RawLink {
   href: string;
   fragment: string | null;
@@ -31,6 +34,7 @@ export function scanLinks(fromPath: string, markdown: string): RawLink[] {
   const links: RawLink[] = [];
   for (const m of markdown.matchAll(LINK_RE)) {
     const href = m[1]!;
+    if (EXTERNAL_RE.test(href)) continue;
     const fragment = m[2] ? m[2].slice(1) : null;
     const target = resolveLink(baseDir, href);
     if (target === fromPath) continue;
