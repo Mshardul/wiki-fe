@@ -4260,7 +4260,7 @@
   "./content/system-design/reading-notes/hld/back-of-the-envelope-estimation.md": [
     {
       "title": "Study Plan Overview",
-      "path": "./content/system-design/reading-notes/hld/README.md"
+      "path": "./content/system-design/reading-notes/hld/study-plan-overview.md"
     }
   ],
   "./content/system-design/reading-notes/hld/cache-eviction.md": [
@@ -4278,7 +4278,7 @@
   "./content/system-design/reading-notes/hld/caching.md": [
     {
       "title": "Study Plan Overview",
-      "path": "./content/system-design/reading-notes/hld/README.md"
+      "path": "./content/system-design/reading-notes/hld/study-plan-overview.md"
     },
     {
       "title": "Latency",
@@ -4330,7 +4330,7 @@
   "./content/system-design/reading-notes/hld/interview-framework.md": [
     {
       "title": "Study Plan Overview",
-      "path": "./content/system-design/reading-notes/hld/README.md"
+      "path": "./content/system-design/reading-notes/hld/study-plan-overview.md"
     }
   ],
   "./content/system-design/reading-notes/hld/latency.md": [
@@ -4372,7 +4372,7 @@
   "./content/system-design/reading-notes/hld/non-functional-requirements.md": [
     {
       "title": "Study Plan Overview",
-      "path": "./content/system-design/reading-notes/hld/README.md"
+      "path": "./content/system-design/reading-notes/hld/study-plan-overview.md"
     }
   ],
   "./content/system-design/reading-notes/hld/pacelc-theorem.md": [
@@ -4440,7 +4440,7 @@
   "./content/system-design/reading-notes/hld/trade-offs-decision-guide.md": [
     {
       "title": "Study Plan Overview",
-      "path": "./content/system-design/reading-notes/hld/README.md"
+      "path": "./content/system-design/reading-notes/hld/study-plan-overview.md"
     }
   ],
   "./content/system-design/reading-notes/hld/vertical-scalability.md": [
