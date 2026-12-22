@@ -99,7 +99,7 @@ Notes from external HLD articles and courses, kept in the order they were read. 
 
 | Note | Description |
 | --- | --- |
-| [Study Plan Overview](./reading-notes/hld/README.md) | Entry page for the 6-week plan notes and its reading flow |
+| [Study Plan Overview](./reading-notes/hld/study-plan-overview.md) | Entry page for the 6-week plan notes and its reading flow |
 | [Interview Framework](./reading-notes/hld/interview-framework.md) | Seven-step HLD interview pacing for a 45-minute round |
 | [Back of the Envelope Estimation](./reading-notes/hld/back-of-the-envelope-estimation.md) | Latency numbers, powers of 2, time conversion, estimate chain |
 | [Non-Functional Requirements](./reading-notes/hld/non-functional-requirements.md) | Scalability, availability, reliability, latency, throughput, consistency, durability |

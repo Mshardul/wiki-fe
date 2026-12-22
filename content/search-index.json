@@ -343,8 +343,8 @@
       "cards": [
         {
           "title": "Study Plan Overview",
-          "path": "./content/system-design/reading-notes/hld/README.md",
-          "slug": "README",
+          "path": "./content/system-design/reading-notes/hld/study-plan-overview.md",
+          "slug": "study-plan-overview",
           "description": "Entry page for the 6-week plan notes and its reading flow"
         },
         {
