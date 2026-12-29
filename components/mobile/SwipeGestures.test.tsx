@@ -68,4 +68,15 @@ describe("SwipeGestures", () => {
     fireEvent.touchEnd(document, { changedTouches: [t(120, 402)] });
     expect(back).not.toHaveBeenCalled();
   });
+
+  it("leaves a swipe inside an own-swipe area alone", () => {
+    document.body.innerHTML = `<div data-own-swipe></div>`;
+    const area = document.querySelector("[data-own-swipe]") as Element;
+    const back = vi.spyOn(history, "back").mockImplementation(() => {});
+    render(<SwipeGestures />);
+    fireEvent.touchStart(area, { touches: [t(10, 400)] });
+    fireEvent.touchMove(area, { touches: [t(80, 402)] });
+    fireEvent.touchEnd(area, { changedTouches: [t(120, 402)] });
+    expect(back).not.toHaveBeenCalled();
+  });
 });

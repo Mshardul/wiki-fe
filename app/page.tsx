@@ -5,6 +5,7 @@ import { PinnedWikis } from "@/components/home/PinnedWikis";
 import { WikiCardsKeyNav } from "@/components/home/WikiCardsKeyNav";
 import { CANONICAL_BASE } from "@/lib/config";
 import { getVerticals } from "@/lib/content";
+import { PROBLEMS } from "@/lib/interview/catalog";
 import { VISUALIZERS } from "@/lib/visualizer/registry";
 
 export const metadata: Metadata = {
@@ -64,6 +65,19 @@ export default function Home() {
               <span className="wiki-card-count">
                 {VISUALIZERS.length} {VISUALIZERS.length === 1 ? "visualizer" : "visualizers"}
               </span>
+              <span className="wiki-card-arrow">→</span>
+            </div>
+          </Link>
+          <Link href="/interview/" className="wiki-card">
+            <div className="wiki-card-icon">🧩</div>
+            <div className="wiki-card-body">
+              <h2 className="wiki-card-title">Interview Problems</h2>
+              <p className="wiki-card-desc">
+                LeetCode problems by pattern — spot it, watch it solved, take it away.
+              </p>
+            </div>
+            <div className="wiki-card-footer">
+              <span className="wiki-card-count">{PROBLEMS.size} problems</span>
               <span className="wiki-card-arrow">→</span>
             </div>
           </Link>

@@ -13,6 +13,7 @@ export const KEYS = {
   syncOutbox: "wiki-sync-outbox",
   visualizerPanels: "wiki-visualizer-panels",
   visualizerOrder: "wiki-visualizer-order",
+  interviewEntry: "wiki-interview-entry",
 } as const;
 
 export const PREFIXES = {

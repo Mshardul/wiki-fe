@@ -45,6 +45,11 @@ describe("service worker precache scope (spec §8: small shell, not the whole si
     expect(sw).toContain("visualizer\\/");
   });
 
+  it("caches interview pages whatever their query string", () => {
+    expect(sw).toContain("wiki-interview");
+    expect(sw).toContain("ignoreSearch: true");
+  });
+
   it("registers the worker in production builds only, since next dev never emits sw.js", () => {
     expect(layout).toMatch(
       /NODE_ENV === "production" && \(?\s*<script dangerouslySetInnerHTML=\{\{ __html: swRegister \}\} \/>/,

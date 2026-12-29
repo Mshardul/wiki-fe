@@ -19,6 +19,14 @@ const serwist = new Serwist({
   navigationPreload: false,
   runtimeCaching: [
     {
+      // Query strings only restore view state, so one cached copy serves them all.
+      matcher: ({ url }) => url.pathname.startsWith("/wiki-fe/interview/"),
+      handler: new StaleWhileRevalidate({
+        cacheName: "wiki-interview",
+        matchOptions: { ignoreSearch: true },
+      }),
+    },
+    {
       matcher: ({ url }) => ARTICLE_RE.test(url.pathname),
       handler: new StaleWhileRevalidate({ cacheName: "wiki-articles" }),
     },

@@ -42,6 +42,11 @@
 @import "./view-visualizer/playback.css";
 @import "./view-visualizer/layout.css";
 @import "./view-visualizer/revision.css";
+@import "./view-interview/views.css";
+@import "./view-interview/question.css";
+@import "./view-interview/solution.css";
+@import "./view-interview/takeaway.css";
+@import "./view-interview/entry.css";
 @import "./view-content/layout.css";
 @import "./view-content/toc-sidebar.css";
 @import "./view-content/notes-scratchpad.css";

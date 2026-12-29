@@ -2,6 +2,7 @@
 [data-theme="light"] {
   --surface-hover: rgba(0, 0, 0, 0.04);
 
+  --iv-now: #4f46e5;
   --text-muted: #64748b;
   --text-subtle: #94a3b8;
 

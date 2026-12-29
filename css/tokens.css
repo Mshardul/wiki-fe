@@ -26,6 +26,9 @@
   --text-muted: #64748b;
   --text-subtle: #3d4f6b;
 
+  /* Interview playback: "current" stays indigo under every accent preset */
+  --iv-now: #6366f1;
+
   /* Accent (indigo) */
   --accent: #6366f1;
   --accent-light: #818cf8;

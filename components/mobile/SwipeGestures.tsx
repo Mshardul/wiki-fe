@@ -26,8 +26,10 @@ export function SwipeGestures() {
     const isMobile = () => window.innerWidth <= MOBILE_MAX;
 
     const onStart = (e: TouchEvent) => {
-      const inLightbox = (e.target as HTMLElement | null)?.closest?.("#zoom-overlay");
-      if (!isMobile() || e.touches.length !== 1 || inLightbox) {
+      const ownGesture = (e.target as HTMLElement | null)?.closest?.(
+        "#zoom-overlay, [data-own-swipe]",
+      );
+      if (!isMobile() || e.touches.length !== 1 || ownGesture) {
         tracking = false;
         return;
       }

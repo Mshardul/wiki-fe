@@ -117,6 +117,14 @@ Principles, page anatomy, architecture, rules and the roadmap live in **[docs/_m
 
 ---
 
+## Interview Problems
+
+- **Layout.** `lib/interview/` holds the catalog, step rules and one folder per question (`content.ts`, `trace.ts`, `trace.test.ts`); `components/interview/` holds the screens; `views/` there draw structures only.
+- **No domain words in views or hooks.** Every label, caption and line of copy comes from the question folder.
+- **Adding a question:** mock it and get its look approved; check the draft words with the owner; hand-work the expected steps as a test; then write `trace.ts` and `content.ts` and add it to `registry.ts`.
+
+---
+
 ## CSS
 
 - **`tokens.css` is the single source of every value** - spacing, type scale, colours, radius, transitions. **Read it first for any CSS task.** Never hardcode a value that a token already expresses; never duplicate a token's value in another file.

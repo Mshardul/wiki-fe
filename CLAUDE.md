@@ -20,6 +20,7 @@ Classify the task, then read only what the type needs:
 | `DSA-xxx` / `SD-xxx` / "content backlog" | Content backlog (not app tickets, never `WIKI-xxx`) | `docs/_meta/ai-instructions/content-backlog.md`, then `docs/content-backlog.md` |
 | "add content" / "write article" / topic name | Content | `docs/_meta/ai-instructions/*-writer*.md`, then the `.md` under `content/` |
 | Any Visualizer work | Visualizer | `docs/_meta/visualizer/README.md`, then the spec it links |
+| Any Interview Problems work | Interview | `docs/superpowers/specs/2026-12-27-interview-visualizer-design.md` |
 | CSS / theme | CSS | `css/tokens.css` first |
 | Named file or component | Direct | that file |
 

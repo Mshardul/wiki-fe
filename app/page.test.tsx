@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { CANONICAL_BASE } from "@/lib/config";
 import { getVerticals } from "@/lib/content";
@@ -14,5 +15,9 @@ describe("home data", () => {
     expect(metadata.title).toEqual({ absolute: "Wiki — System Design & DSA" });
     expect(metadata.alternates?.canonical).toBe(`${CANONICAL_BASE}/`);
     expect(metadata.robots).toEqual({ index: false, follow: false });
+  });
+
+  it("links to Interview Problems", () => {
+    expect(readFileSync("app/page.tsx", "utf8")).toContain('href="/interview/"');
   });
 });

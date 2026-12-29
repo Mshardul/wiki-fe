@@ -29,3 +29,7 @@ describe("Breadcrumb", () => {
     expect(document.title).toBe("Sliding Window · Data Structures & Algorithms · Wiki");
   });
 });
+
+it("names the interview section", () => {
+  expect(buildCrumbs("/interview/")).toEqual([{ label: "Interview Problems", href: undefined }]);
+});

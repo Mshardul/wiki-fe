@@ -1,0 +1,50 @@
+.iv-browse { max-width: 900px; margin: 0 auto; padding: 0 var(--iv-gap) var(--s6); }
+.iv-browse-top { position: sticky; top: var(--topbar-h); z-index: var(--z-sticky); background: var(--bg); display: flex; flex-direction: column; gap: var(--s2); padding: var(--iv-gap) 0; }
+.iv-seg { display: flex; border: 1px solid var(--border-2); border-radius: var(--r); overflow: hidden; }
+.iv-seg button { flex: 1; min-height: 36px; border: 0; background: var(--surface); color: var(--text-muted); font: inherit; font-weight: var(--fw-semibold); cursor: pointer; }
+.iv-seg button.is-on { background: var(--accent); color: var(--on-accent); }
+.iv-search { min-height: 40px; border: 1px solid var(--border-2); border-radius: var(--r); background: var(--surface); color: var(--text-heading); font: inherit; padding: 0 var(--s3); }
+.iv-groups { display: flex; flex-direction: column; gap: var(--s2); }
+.iv-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); grid-auto-flow: dense; gap: var(--s2); }
+.iv-tiles .iv-group.is-open { grid-column: 1 / -1; }
+.iv-tiles .iv-group-head { flex-direction: column; align-items: flex-start; min-height: 68px; }
+.iv-group { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); }
+.iv-group.is-open { border-color: var(--accent); }
+.iv-group-head { width: 100%; min-height: 48px; display: flex; justify-content: space-between; align-items: center; gap: var(--s2); padding: var(--s2) var(--s3); background: none; border: 0; color: var(--text-heading); font: inherit; text-align: left; cursor: pointer; }
+.iv-group-head span { font-size: var(--text-xs); color: var(--text-muted); }
+.iv-group-head span.iv-ready { color: var(--color-success); }
+.iv-group-body { display: flex; flex-direction: column; gap: var(--s2); padding: 0 var(--s3) var(--s3); }
+.iv-row-q { display: flex; justify-content: space-between; align-items: center; gap: var(--s2); border-top: 1px solid var(--border); padding-top: var(--s2); }
+.iv-row-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.iv-row-name { color: var(--text-heading); font-weight: var(--fw-semibold); text-decoration: none; }
+a.iv-row-name { color: var(--accent-light); }
+.iv-row-q.is-soon .iv-row-name { color: var(--text-muted); font-weight: var(--fw-normal); }
+.iv-row-pattern { align-self: flex-start; border: 0; background: none; color: var(--text-muted); font: inherit; font-size: var(--text-xs); text-align: left; cursor: pointer; }
+.iv-back { color: var(--text-muted); text-decoration: none; margin-right: 6px; }
+a.iv-tag { text-decoration: none; }
+.iv-thumb { width: 100%; max-width: 220px; align-self: center; }
+.iv-thumb svg { display: block; width: 100%; height: auto; }
+.iv-thumb rect, .iv-thumb circle { stroke-width: 1.5; }
+.iv-thumb .t-n { --tone: var(--text-muted); }
+.iv-thumb .t-a { --tone: var(--accent); }
+.iv-thumb .t-w { --tone: var(--color-warning); }
+.iv-thumb .t-g { --tone: var(--color-success); }
+.iv-thumb [class^="t-"] { stroke: var(--tone); fill: color-mix(in srgb, var(--tone) 30%, var(--surface)); }
+.iv-thumb rect.t-f { fill: none; stroke: var(--accent); stroke-width: 2; }
+.iv-thumb [class^="l-"] { fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.iv-thumb .l-n { stroke: var(--text-muted); }
+.iv-thumb .l-a { stroke: var(--accent); }
+.iv-thumb .l-w { stroke: var(--color-warning); }
+.iv-thumb .l-g { stroke: var(--color-success); }
+.iv-thumb .fade { fill: var(--surface); opacity: 0.65; }
+.iv-thumb text { fill: var(--text-heading); font: 600 9px var(--font-mono); text-anchor: middle; dominant-baseline: central; }
+.iv-thumb text.c-a { fill: var(--accent-light); }
+.iv-thumb text.c-w { fill: var(--color-warning); }
+.iv-thumb text.c-g { fill: var(--color-success); }
+.iv-group-head .iv-hint { color: var(--text-body); }
+.iv-compact { gap: 0; }
+.iv-compact .iv-row-q { padding: 4px 0; }
+.iv-compact .iv-row-text { gap: 0; }
+.iv-compact .iv-row-name, .iv-compact .iv-row-pattern { max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding: 0; line-height: 1.3; }
+.iv-group.is-none:not(.is-open) { opacity: 0.45; }
+.iv-variant { display: flex; flex-direction: column; gap: var(--s2); }

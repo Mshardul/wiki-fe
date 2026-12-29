@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 const VERTICAL_LABELS: Record<string, string> = {
   dsa: "DSA",
   "system-design": "System Design",
+  interview: "Interview Problems",
 };
 
 function titleCase(slug: string): string {

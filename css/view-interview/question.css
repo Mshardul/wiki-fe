@@ -1,0 +1,19 @@
+.iv-pager { height: 100dvh; overflow-y: auto; scroll-snap-type: y mandatory; }
+.iv-pager > .iv-screen { position: relative; scroll-snap-align: start; scroll-snap-stop: always; padding-bottom: 16px; }
+.iv-more { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); color: var(--text-muted); font-size: var(--text-xs); line-height: 14px; }
+.iv-ask > .iv-track { flex: 1; min-height: 0; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.iv-slide { flex: 0 0 100%; min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 6px; scroll-snap-align: start; scroll-snap-stop: always; }
+.iv-slide > * { flex: none; }
+.iv-slide > .iv-picture { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; align-items: stretch; gap: var(--s2); overflow: hidden; }
+.iv-slide .iv-say p { font-size: var(--text-sm); }
+.iv-dots { display: flex; justify-content: center; gap: 2px; }
+.iv-dots button { width: 24px; height: 14px; border: 0; background: none; cursor: pointer; }
+.iv-dots button::before { content: ""; display: block; width: 8px; height: 8px; margin: auto; border-radius: 50%; background: var(--surface-3); }
+.iv-dots button.is-on::before { background: var(--iv-now); }
+.iv-ask-left, .iv-ask-right { display: contents; }
+.is-question { position: relative; }
+.is-question .iv-statement { order: -1; }
+.is-question .iv-reveal { flex: none; }
+.is-question .iv-track { flex: 1; min-height: 0; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.iv-sheet { position: absolute; left: 0; right: 0; bottom: 52px; z-index: 1; display: flex; flex-direction: column; gap: 6px; background: var(--bg); padding-top: 6px; }
+.iv-sheet[hidden] { display: none; }

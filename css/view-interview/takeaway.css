@@ -1,0 +1,24 @@
+.iv-ask { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: var(--iv-gap); max-width: 720px; width: 100%; margin: 0 auto; }
+.iv-ask > * { flex: none; }
+.iv-ask > .iv-picture { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: var(--s2); }
+.iv-ask mark { background: var(--highlight-bg); color: var(--text-heading); border-radius: var(--r-xs); padding: 0 3px; }
+.iv-ask p { font-size: var(--text-base); }
+.iv-say { text-align: center; color: var(--text-heading); }
+.iv-words { display: flex; flex-direction: column; align-items: center; gap: 2px; color: var(--text-muted); line-height: 1.1; }
+.iv-words div { display: flex; gap: 3px; }
+.iv-words span { width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; border: 2px solid var(--border-2); border-radius: var(--r-sm); font: var(--fw-bold) var(--text-base) var(--font-mono); color: var(--text-heading); }
+.iv-say .iv-words span { width: 22px; height: 22px; font-size: var(--text-xs); }
+.iv-say .iv-words { flex-direction: row; justify-content: center; gap: 4px; }
+.iv-ask .iv-picture > p { text-align: center; }
+.iv-say .iv-words { gap: 3px; }
+.iv-say .iv-words div { gap: 1px; }
+.iv-say .iv-words span { width: 16px; height: 20px; border-width: 1px; }
+.iv-ask > .iv-grow { flex: 1; min-height: 0; }
+.iv-ask > .iv-flash { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--s3); text-align: center; overflow: hidden; }
+.iv-flash h3 { font-size: var(--text-2xl); color: var(--text-heading); }
+.iv-chip-row p { font-size: var(--text-sm); }
+.iv-chip-row .iv-loop { border: 0; background: none; padding: 0; }
+.iv-chip-row .iv-loop li { color: var(--text-heading); }
+.iv-flash .iv-thumb { flex: 0 1 auto; min-height: 0; max-width: 260px; display: flex; justify-content: center; }
+.iv-flash .iv-thumb svg { max-height: 100%; }
+.iv-flash > * { flex: none; }
