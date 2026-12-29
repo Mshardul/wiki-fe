@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daily Temperatures</title>
+  <link rel="stylesheet" href="../../../../../css/tokens.css">
+  <link rel="stylesheet" href="../shared/shared.css">
+</head>
+<body>
+  <div class="iv-pager" id="pager"></div>
+  <script src="../shared/parts.js"></script>
+  <script src="content.js"></script>
+  <script src="trace.js"></script>
+  <script src="looks.js"></script>
+  <script src="../browse/thumbs.js"></script>
+  <script src="../shared/screens.js"></script>
+  <script src="../shared/page.js"></script>
+  <script>
+    IV.page({
+      title: "Daily Temperatures",
+      tag: "Monotonic stack",
+      pattern: "monotonic-stack",
+      ...CONTENT,
+      rounds: TRACE.rounds,
+      stage: LOOKS.s,
+      final: { ...TRACE.rounds.at(-1).frame, solved: [] },
+    });
+  </script>
+</body>
+</html>

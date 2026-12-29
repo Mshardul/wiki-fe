@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mockups: solution screen layout</title>
+  <link rel="stylesheet" href="../../../../css/tokens.css">
+  <style>
+    body { margin: 0; background: #000; color: var(--text-body); font-family: var(--font); }
+    .bar { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; gap: var(--s2); justify-content: center; padding: var(--s3); background: #000; }
+    select, button { font: inherit; padding: 6px 14px; border-radius: var(--r); }
+    main { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s3); padding-bottom: var(--s4); }
+    figure { margin: 0; }
+    figcaption { text-align: center; padding: var(--s2); font-weight: var(--fw-bold); color: var(--text-heading); }
+    iframe { border: 2px solid var(--border-2); border-radius: var(--r-lg); display: block; }
+  </style>
+</head>
+<body>
+  <form class="bar" id="form">
+    <select name="q" aria-label="Question"><option value="daily-temperatures">LC 739 Daily Temperatures</option><option value="stock-span">LC 901 Online Stock Span</option><option value="edit-distance">LC 72 Edit Distance</option></select>
+    <select name="theme" aria-label="Theme"><option value="dark">Dark</option><option value="light">Light</option></select>
+    <select name="screen" aria-label="Part"><option value="2">2. Solution</option><option value="1">1. Question</option><option value="3">3. Takeaway</option></select>
+    <button type="button" data-send="restart">Restart</button>
+    <button type="button" data-send="back">‹ Back</button>
+    <button type="button" data-send="next">Next ›</button>
+  </form>
+  <main>
+    <figure><figcaption>Small phone</figcaption><iframe title="small phone" data-size="320x568"></iframe></figure>
+    <figure><figcaption>Phone</figcaption><iframe title="phone" data-size="390x664"></iframe></figure>
+    <figure><figcaption>Laptop</figcaption><iframe title="laptop" data-size="1280x620"></iframe></figure>
+  </main>
+  <script>
+    const form = document.getElementById("form");
+    const frames = [...document.querySelectorAll("iframe")];
+    const show = () => {
+      const { q, theme, screen } = Object.fromEntries(new FormData(form));
+      for (const frame of frames) {
+        const [width, height] = frame.dataset.size.split("x");
+        Object.assign(frame, { width, height });
+        frame.src = `${q}/page.html?${new URLSearchParams({ theme, screen, step: 10 })}`;
+      }
+    };
+    form.onchange = show;
+    document.querySelectorAll("[data-send]").forEach((b) => (b.onclick = () => frames.forEach((f) => f.contentWindow.postMessage(b.dataset.send, "*"))));
+    show();
+  </script>
+</body>
+</html>

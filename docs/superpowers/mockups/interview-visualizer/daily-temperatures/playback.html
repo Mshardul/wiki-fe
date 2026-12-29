@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daily Temperatures · solution</title>
+  <link rel="stylesheet" href="../../../../../css/tokens.css">
+  <link rel="stylesheet" href="../shared/shared.css">
+</head>
+<body>
+  <div class="iv-screen" id="screen"></div>
+  <script src="../shared/parts.js"></script>
+  <script src="content.js"></script>
+  <script src="trace.js"></script>
+  <script src="looks.js"></script>
+  <script>
+    const screen = document.getElementById("screen");
+    IV.header(screen, "Daily Temperatures", "Monotonic stack", CONTENT.links);
+    const main = IV.el("main", "iv-main");
+    const stage = IV.el("section", "iv-card iv-stage");
+    const side = IV.el("section", "iv-side");
+    main.append(stage, side);
+    screen.append(main);
+    const look = IV.params.get("look") || "a";
+    const paint = (LOOKS[look] || LOOKS.a)(stage);
+    IV.legend(screen);
+    IV.player(side, TRACE.rounds, paint, "efghs".includes(look) ? "short" : "text", look === "s");
+    IV.nav(screen, [["‹ Question", "question.html"], ["Takeaway ›", "takeaway.html"]]);
+  </script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interview visualizer mockups</title>
+  <link rel="stylesheet" href="../../../../css/tokens.css">
+  <style>
+    body { margin: 0; padding: var(--s4); background: #000; color: var(--text-body); font-family: var(--font); }
+    .bar { display: flex; flex-wrap: wrap; gap: var(--s4); margin-bottom: var(--s4); }
+    select { font: inherit; padding: 4px 8px; }
+    .box { overflow: auto; }
+    iframe { border: 2px solid var(--border-2); border-radius: var(--r-lg); display: block; }
+  </style>
+</head>
+<body>
+  <form class="bar" id="form">
+    <label>Screen <select name="page"><option value="question">1. Question</option><option value="playback" selected>2. Solution</option><option value="takeaway">3. Takeaway</option></select></label>
+    <label>Look <select name="look"><option value="a">A. Bars + stack</option><option value="b">B. Drawn on chart</option><option value="c">C. One comparison</option><option value="e">E. Today's line</option><option value="f">F. Answer on bar</option><option value="g">G. Stack under chart</option><option value="h">H. E+F+G combined</option></select></label>
+    <label>Size <select name="size"><option value="390x664">Phone</option><option value="1366x650">Laptop</option></select></label>
+    <label>Theme <select name="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  </form>
+  <div class="box"><iframe id="frame" title="mockup"></iframe></div>
+  <script>
+    const form = document.getElementById("form");
+    const frame = document.getElementById("frame");
+    const show = () => {
+      const v = Object.fromEntries(new FormData(form));
+      const [width, height] = v.size.split("x");
+      frame.width = width;
+      frame.height = height;
+      frame.src = `daily-temperatures/${v.page}.html?${new URLSearchParams({ look: v.look, theme: v.theme })}`;
+    };
+    form.onchange = show;
+    show();
+  </script>
+</body>
+</html>
