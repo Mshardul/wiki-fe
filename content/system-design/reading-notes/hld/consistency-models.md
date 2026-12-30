@@ -2,6 +2,24 @@
 
 > The contract for what a read is allowed to return when data is replicated and being written concurrently.
 
+## Table of Contents
+
+- [What is it](#what-is-it)
+- [When to use it](#when-to-use-it)
+- [The spectrum](#the-spectrum)
+- [Models](#models)
+    - [Linearizable](#linearizable)
+    - [Sequential](#sequential)
+    - [Causal](#causal)
+    - [Read your writes](#read-your-writes)
+    - [Monotonic reads](#monotonic-reads)
+    - [Eventual](#eventual)
+- [Think in anomalies, not in model names](#think-in-anomalies-not-in-model-names)
+- [Failure Modes](#failure-modes)
+    - [Replication Lag](#replication-lag)
+- [Trade-offs](#trade-offs)
+- [Sources](#sources)
+
 ## What is it
 
 - A **Consistency Model** defines how up to date and ordered reads are across replicas.
@@ -77,33 +95,18 @@ flowchart LR
 
 ### Replication Lag
 
-- Many databases (including MySQL and PostgreSQL) replicate asynchronously by default
-    - the primary confirms the write first, then ships it to the replicas. 
-- The delay before a replica applies it is called **replication lag**. 
-- When the system is healthy, lag is often well under a second. 
-- Under a write burst, or while a replica recovers, it can grow to seconds or minutes.
-
-
-#### Probable Fixes
-
-- The fix must not depend on lag being small:
-- Read from the primary after a write. 
-    - For example, route the writer's reads to the primary for a short window
-    - is simple but adds load to the primary.
-- Use a version token.
-    - The client remembers the log position of its last write. 
-    - A replica serves the read only after it has applied that position, and otherwise the read waits or goes to the primary.
-- Keep a session on one replica. 
-    - This gives monotonic reads, 
-    - but the guarantee breaks when that replica fails.
+- A replica that has not yet applied a write returns stale data.
+- See [Replication Lag](./replication-lag.md) for the delay and its fixes.
 
 ## Trade-offs
+
 | Property | Stronger models | Weaker models |
 | --- | --- | --- |
 | Reasoning | Behaves like one copy | Every reader must handle stale or reordered data |
 | Latency | Writes or reads wait for coordination | Read or write any nearby replica |
 | During a partition | The minority side stops serving | Every side keeps serving |
 | Cost | More round trips, often a single leader | Conflict handling and merge logic |
+
 ---
 
 ## Sources

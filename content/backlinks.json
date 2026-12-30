@@ -4251,16 +4251,42 @@
       "path": "./content/system-design/paths/distributed-depth.md"
     }
   ],
+  "./content/system-design/reading-notes/hld/anycast.md": [
+    {
+      "title": "Content Delivery Network (CDN)",
+      "path": "./content/system-design/reading-notes/hld/content-delivery-network.md"
+    },
+    {
+      "title": "Types of Load Balancers",
+      "path": "./content/system-design/reading-notes/hld/load-balancer-types.md"
+    }
+  ],
+  "./content/system-design/reading-notes/hld/api-gateway.md": [
+    {
+      "title": "Reverse Proxy",
+      "path": "./content/system-design/reading-notes/hld/reverse-proxy.md"
+    }
+  ],
   "./content/system-design/reading-notes/hld/b-tree.md": [
     {
       "title": "Database Indexing",
       "path": "./content/system-design/reading-notes/hld/database-indexing.md"
+    },
+    {
+      "title": "Database Indexes Data Structures",
+      "path": "./content/system-design/reading-notes/hld/database-indexes-data-structures.md"
     }
   ],
   "./content/system-design/reading-notes/hld/back-of-the-envelope-estimation.md": [
     {
       "title": "Study Plan Overview",
       "path": "./content/system-design/reading-notes/hld/study-plan-overview.md"
+    }
+  ],
+  "./content/system-design/reading-notes/hld/bloom-filters.md": [
+    {
+      "title": "Caching",
+      "path": "./content/system-design/reading-notes/hld/caching.md"
     }
   ],
   "./content/system-design/reading-notes/hld/cache-eviction.md": [
@@ -4271,8 +4297,28 @@
   ],
   "./content/system-design/reading-notes/hld/cache-invalidation.md": [
     {
+      "title": "Cache Eviction",
+      "path": "./content/system-design/reading-notes/hld/cache-eviction.md"
+    },
+    {
       "title": "Content Delivery Network (CDN)",
       "path": "./content/system-design/reading-notes/hld/content-delivery-network.md"
+    }
+  ],
+  "./content/system-design/reading-notes/hld/cache-stampede.md": [
+    {
+      "title": "Caching",
+      "path": "./content/system-design/reading-notes/hld/caching.md"
+    },
+    {
+      "title": "Consistent Hashing",
+      "path": "./content/system-design/reading-notes/hld/consistent-hashing.md"
+    }
+  ],
+  "./content/system-design/reading-notes/hld/caching-strategies.md": [
+    {
+      "title": "Caching",
+      "path": "./content/system-design/reading-notes/hld/caching.md"
     }
   ],
   "./content/system-design/reading-notes/hld/caching.md": [
@@ -4309,10 +4355,72 @@
       "path": "./content/system-design/reading-notes/hld/content-delivery-network.md"
     }
   ],
+  "./content/system-design/reading-notes/hld/circuit-breaker.md": [
+    {
+      "title": "Backpressure",
+      "path": "./content/system-design/reading-notes/hld/backpressure.md"
+    }
+  ],
+  "./content/system-design/reading-notes/hld/composite-indexes.md": [
+    {
+      "title": "Database Indexing",
+      "path": "./content/system-design/reading-notes/hld/database-indexing.md"
+    },
+    {
+      "title": "Database Indexes Data Structures",
+      "path": "./content/system-design/reading-notes/hld/database-indexes-data-structures.md"
+    }
+  ],
+  "./content/system-design/reading-notes/hld/consensus.md": [
+    {
+      "title": "Replication",
+      "path": "./content/system-design/reading-notes/hld/replication.md"
+    },
+    {
+      "title": "Leader Election",
+      "path": "./content/system-design/reading-notes/hld/leader-election.md"
+    },
+    {
+      "title": "Distributed Locking",
+      "path": "./content/system-design/reading-notes/hld/distributed-locking.md"
+    },
+    {
+      "title": "Split Brain",
+      "path": "./content/system-design/reading-notes/hld/split-brain.md"
+    }
+  ],
+  "./content/system-design/reading-notes/hld/consistency-models.md": [
+    {
+      "title": "Non-Functional Requirements",
+      "path": "./content/system-design/reading-notes/hld/non-functional-requirements.md"
+    },
+    {
+      "title": "Trade-Offs Decision Guide",
+      "path": "./content/system-design/reading-notes/hld/trade-offs-decision-guide.md"
+    }
+  ],
   "./content/system-design/reading-notes/hld/consistent-hashing.md": [
     {
       "title": "Sharding Strategies",
       "path": "./content/system-design/reading-notes/hld/sharding-strategies.md"
+    },
+    {
+      "title": "Resharding",
+      "path": "./content/system-design/reading-notes/hld/resharding.md"
+    }
+  ],
+  "./content/system-design/reading-notes/hld/content-delivery-network.md": [
+    {
+      "title": "Caching",
+      "path": "./content/system-design/reading-notes/hld/caching.md"
+    },
+    {
+      "title": "Reverse Proxy",
+      "path": "./content/system-design/reading-notes/hld/reverse-proxy.md"
+    },
+    {
+      "title": "Anycast",
+      "path": "./content/system-design/reading-notes/hld/anycast.md"
     }
   ],
   "./content/system-design/reading-notes/hld/database-indexes-data-structures.md": [
@@ -4321,10 +4429,96 @@
       "path": "./content/system-design/reading-notes/hld/database-indexing.md"
     }
   ],
+  "./content/system-design/reading-notes/hld/delivery-guarantees.md": [
+    {
+      "title": "Message Queue",
+      "path": "./content/system-design/reading-notes/hld/message-queue.md"
+    },
+    {
+      "title": "Idempotency",
+      "path": "./content/system-design/reading-notes/hld/idempotency.md"
+    }
+  ],
+  "./content/system-design/reading-notes/hld/distributed-locking.md": [
+    {
+      "title": "Leases",
+      "path": "./content/system-design/reading-notes/hld/leases.md"
+    }
+  ],
+  "./content/system-design/reading-notes/hld/fail-open-vs-closed.md": [
+    {
+      "title": "Rate Limiter",
+      "path": "./content/system-design/reading-notes/hld/rate-limiter.md"
+    },
+    {
+      "title": "API Gateway",
+      "path": "./content/system-design/reading-notes/hld/api-gateway.md"
+    }
+  ],
+  "./content/system-design/reading-notes/hld/failure-detection.md": [
+    {
+      "title": "Heartbeat",
+      "path": "./content/system-design/reading-notes/hld/heartbeat.md"
+    },
+    {
+      "title": "Timeouts",
+      "path": "./content/system-design/reading-notes/hld/timeouts.md"
+    }
+  ],
+  "./content/system-design/reading-notes/hld/fencing-tokens.md": [
+    {
+      "title": "Replication",
+      "path": "./content/system-design/reading-notes/hld/replication.md"
+    },
+    {
+      "title": "Failure Detection",
+      "path": "./content/system-design/reading-notes/hld/failure-detection.md"
+    },
+    {
+      "title": "Leader Election",
+      "path": "./content/system-design/reading-notes/hld/leader-election.md"
+    },
+    {
+      "title": "Distributed Locking",
+      "path": "./content/system-design/reading-notes/hld/distributed-locking.md"
+    },
+    {
+      "title": "Split Brain",
+      "path": "./content/system-design/reading-notes/hld/split-brain.md"
+    }
+  ],
+  "./content/system-design/reading-notes/hld/heartbeat.md": [
+    {
+      "title": "Load Balancing",
+      "path": "./content/system-design/reading-notes/hld/load-balancing.md"
+    },
+    {
+      "title": "Failure Detection",
+      "path": "./content/system-design/reading-notes/hld/failure-detection.md"
+    }
+  ],
   "./content/system-design/reading-notes/hld/horizontal-scalability.md": [
+    {
+      "title": "Non-Functional Requirements",
+      "path": "./content/system-design/reading-notes/hld/non-functional-requirements.md"
+    },
     {
       "title": "Scalability",
       "path": "./content/system-design/reading-notes/hld/scalability.md"
+    }
+  ],
+  "./content/system-design/reading-notes/hld/idempotency.md": [
+    {
+      "title": "Non-Functional Requirements",
+      "path": "./content/system-design/reading-notes/hld/non-functional-requirements.md"
+    },
+    {
+      "title": "Retries",
+      "path": "./content/system-design/reading-notes/hld/retries.md"
+    },
+    {
+      "title": "Delivery Guarantees",
+      "path": "./content/system-design/reading-notes/hld/delivery-guarantees.md"
     }
   ],
   "./content/system-design/reading-notes/hld/interview-framework.md": [
@@ -4335,8 +4529,42 @@
   ],
   "./content/system-design/reading-notes/hld/latency.md": [
     {
+      "title": "Non-Functional Requirements",
+      "path": "./content/system-design/reading-notes/hld/non-functional-requirements.md"
+    },
+    {
       "title": "Scalability",
       "path": "./content/system-design/reading-notes/hld/scalability.md"
+    }
+  ],
+  "./content/system-design/reading-notes/hld/leader-election.md": [
+    {
+      "title": "Failure Detection",
+      "path": "./content/system-design/reading-notes/hld/failure-detection.md"
+    },
+    {
+      "title": "Timeouts",
+      "path": "./content/system-design/reading-notes/hld/timeouts.md"
+    }
+  ],
+  "./content/system-design/reading-notes/hld/leases.md": [
+    {
+      "title": "Failure Detection",
+      "path": "./content/system-design/reading-notes/hld/failure-detection.md"
+    },
+    {
+      "title": "Distributed Locking",
+      "path": "./content/system-design/reading-notes/hld/distributed-locking.md"
+    },
+    {
+      "title": "Split Brain",
+      "path": "./content/system-design/reading-notes/hld/split-brain.md"
+    }
+  ],
+  "./content/system-design/reading-notes/hld/load-balancer-types.md": [
+    {
+      "title": "Load Balancing",
+      "path": "./content/system-design/reading-notes/hld/load-balancing.md"
     }
   ],
   "./content/system-design/reading-notes/hld/load-balancing-algorithms.md": [
@@ -4361,12 +4589,52 @@
     {
       "title": "Types of Load Balancers",
       "path": "./content/system-design/reading-notes/hld/load-balancer-types.md"
+    },
+    {
+      "title": "Reverse Proxy",
+      "path": "./content/system-design/reading-notes/hld/reverse-proxy.md"
+    },
+    {
+      "title": "Failure Detection",
+      "path": "./content/system-design/reading-notes/hld/failure-detection.md"
+    },
+    {
+      "title": "API Gateway",
+      "path": "./content/system-design/reading-notes/hld/api-gateway.md"
+    }
+  ],
+  "./content/system-design/reading-notes/hld/lsm-tree.md": [
+    {
+      "title": "Write-ahead Log",
+      "path": "./content/system-design/reading-notes/hld/write-ahead-log.md"
+    },
+    {
+      "title": "Bloom Filters",
+      "path": "./content/system-design/reading-notes/hld/bloom-filters.md"
     }
   ],
   "./content/system-design/reading-notes/hld/message-queue.md": [
     {
+      "title": "Non-Functional Requirements",
+      "path": "./content/system-design/reading-notes/hld/non-functional-requirements.md"
+    },
+    {
+      "title": "Trade-Offs Decision Guide",
+      "path": "./content/system-design/reading-notes/hld/trade-offs-decision-guide.md"
+    },
+    {
       "title": "Latency",
       "path": "./content/system-design/reading-notes/hld/latency.md"
+    }
+  ],
+  "./content/system-design/reading-notes/hld/monolith-vs-microservices.md": [
+    {
+      "title": "Trade-Offs Decision Guide",
+      "path": "./content/system-design/reading-notes/hld/trade-offs-decision-guide.md"
+    },
+    {
+      "title": "Scalability",
+      "path": "./content/system-design/reading-notes/hld/scalability.md"
     }
   ],
   "./content/system-design/reading-notes/hld/non-functional-requirements.md": [
@@ -4387,13 +4655,53 @@
       "path": "./content/system-design/reading-notes/hld/sharding.md"
     }
   ],
+  "./content/system-design/reading-notes/hld/proxies.md": [
+    {
+      "title": "API Gateway",
+      "path": "./content/system-design/reading-notes/hld/api-gateway.md"
+    }
+  ],
+  "./content/system-design/reading-notes/hld/quorum.md": [
+    {
+      "title": "Failure Detection",
+      "path": "./content/system-design/reading-notes/hld/failure-detection.md"
+    },
+    {
+      "title": "Leader Election",
+      "path": "./content/system-design/reading-notes/hld/leader-election.md"
+    }
+  ],
+  "./content/system-design/reading-notes/hld/rate-limiter.md": [
+    {
+      "title": "Backpressure",
+      "path": "./content/system-design/reading-notes/hld/backpressure.md"
+    },
+    {
+      "title": "API Gateway",
+      "path": "./content/system-design/reading-notes/hld/api-gateway.md"
+    }
+  ],
   "./content/system-design/reading-notes/hld/rate-limiting-algorithms.md": [
     {
       "title": "Rate Limiter",
       "path": "./content/system-design/reading-notes/hld/rate-limiter.md"
     }
   ],
+  "./content/system-design/reading-notes/hld/replication-lag.md": [
+    {
+      "title": "Replication",
+      "path": "./content/system-design/reading-notes/hld/replication.md"
+    },
+    {
+      "title": "Consistency Models",
+      "path": "./content/system-design/reading-notes/hld/consistency-models.md"
+    }
+  ],
   "./content/system-design/reading-notes/hld/replication-methods.md": [
+    {
+      "title": "Trade-Offs Decision Guide",
+      "path": "./content/system-design/reading-notes/hld/trade-offs-decision-guide.md"
+    },
     {
       "title": "Replication",
       "path": "./content/system-design/reading-notes/hld/replication.md"
@@ -4405,16 +4713,76 @@
       "path": "./content/system-design/reading-notes/hld/replication.md"
     }
   ],
+  "./content/system-design/reading-notes/hld/replication.md": [
+    {
+      "title": "Non-Functional Requirements",
+      "path": "./content/system-design/reading-notes/hld/non-functional-requirements.md"
+    }
+  ],
+  "./content/system-design/reading-notes/hld/resharding.md": [
+    {
+      "title": "Sharding",
+      "path": "./content/system-design/reading-notes/hld/sharding.md"
+    },
+    {
+      "title": "Sharding Strategies",
+      "path": "./content/system-design/reading-notes/hld/sharding-strategies.md"
+    }
+  ],
+  "./content/system-design/reading-notes/hld/retries.md": [
+    {
+      "title": "Non-Functional Requirements",
+      "path": "./content/system-design/reading-notes/hld/non-functional-requirements.md"
+    },
+    {
+      "title": "Timeouts",
+      "path": "./content/system-design/reading-notes/hld/timeouts.md"
+    },
+    {
+      "title": "Backpressure",
+      "path": "./content/system-design/reading-notes/hld/backpressure.md"
+    },
+    {
+      "title": "Proxies",
+      "path": "./content/system-design/reading-notes/hld/proxies.md"
+    },
+    {
+      "title": "Real Time Updates Strategies",
+      "path": "./content/system-design/reading-notes/hld/real-time-updates-strategies.md"
+    }
+  ],
   "./content/system-design/reading-notes/hld/reverse-proxy.md": [
+    {
+      "title": "Content Delivery Network (CDN)",
+      "path": "./content/system-design/reading-notes/hld/content-delivery-network.md"
+    },
     {
       "title": "Load Balancing",
       "path": "./content/system-design/reading-notes/hld/load-balancing.md"
+    },
+    {
+      "title": "Proxies",
+      "path": "./content/system-design/reading-notes/hld/proxies.md"
     }
   ],
   "./content/system-design/reading-notes/hld/scalability.md": [
     {
+      "title": "Non-Functional Requirements",
+      "path": "./content/system-design/reading-notes/hld/non-functional-requirements.md"
+    },
+    {
       "title": "Horizontal Scalability",
       "path": "./content/system-design/reading-notes/hld/horizontal-scalability.md"
+    },
+    {
+      "title": "Monolith vs Microservices",
+      "path": "./content/system-design/reading-notes/hld/monolith-vs-microservices.md"
+    }
+  ],
+  "./content/system-design/reading-notes/hld/shard-key.md": [
+    {
+      "title": "Sharding",
+      "path": "./content/system-design/reading-notes/hld/sharding.md"
     }
   ],
   "./content/system-design/reading-notes/hld/sharding-strategies.md": [
@@ -4437,6 +4805,34 @@
       "path": "./content/system-design/reading-notes/hld/partitioning.md"
     }
   ],
+  "./content/system-design/reading-notes/hld/split-brain.md": [
+    {
+      "title": "Replication",
+      "path": "./content/system-design/reading-notes/hld/replication.md"
+    },
+    {
+      "title": "Failure Detection",
+      "path": "./content/system-design/reading-notes/hld/failure-detection.md"
+    },
+    {
+      "title": "Leader Election",
+      "path": "./content/system-design/reading-notes/hld/leader-election.md"
+    }
+  ],
+  "./content/system-design/reading-notes/hld/timeouts.md": [
+    {
+      "title": "Backpressure",
+      "path": "./content/system-design/reading-notes/hld/backpressure.md"
+    },
+    {
+      "title": "Proxies",
+      "path": "./content/system-design/reading-notes/hld/proxies.md"
+    },
+    {
+      "title": "API Gateway",
+      "path": "./content/system-design/reading-notes/hld/api-gateway.md"
+    }
+  ],
   "./content/system-design/reading-notes/hld/trade-offs-decision-guide.md": [
     {
       "title": "Study Plan Overview",
@@ -4445,12 +4841,26 @@
   ],
   "./content/system-design/reading-notes/hld/vertical-scalability.md": [
     {
+      "title": "Non-Functional Requirements",
+      "path": "./content/system-design/reading-notes/hld/non-functional-requirements.md"
+    },
+    {
       "title": "Latency",
       "path": "./content/system-design/reading-notes/hld/latency.md"
     },
     {
       "title": "Scalability",
       "path": "./content/system-design/reading-notes/hld/scalability.md"
+    },
+    {
+      "title": "Sharding",
+      "path": "./content/system-design/reading-notes/hld/sharding.md"
+    }
+  ],
+  "./content/system-design/reading-notes/hld/write-ahead-log.md": [
+    {
+      "title": "Non-Functional Requirements",
+      "path": "./content/system-design/reading-notes/hld/non-functional-requirements.md"
     }
   ]
 }

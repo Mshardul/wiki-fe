@@ -2,6 +2,25 @@
 
 > Keep copies of data on multiple nodes so the system stays available when one fails, and so reads can scale.
 
+## Table of Contents
+
+- [What is it](#what-is-it)
+- [When to use it](#when-to-use-it)
+- [v/s Redundancy](#vs-redundancy)
+    - [Active v/s Passive](#active-vs-passive)
+    - [Focus on](#focus-on)
+    - [Technically](#technically)
+    - [Replication is not limited to databases](#replication-is-not-limited-to-databases)
+- [Replication Models](#replication-models)
+- [Replication Methods](#replication-methods)
+- [Replication Lag](#replication-lag)
+- [Failure Modes](#failure-modes)
+    - [Failover with Asynchronous Replication](#failover-with-asynchronous-replication)
+- [Trade-offs](#trade-offs)
+    - [Pros](#pros)
+    - [Cons](#cons)
+- [Sources](#sources)
+
 ## What is it
 
 - **Database replication** is the process of copying and synchronizing data from one database to one or more additional databases.
@@ -46,7 +65,7 @@
 - **Kafka** replicates each partition across several brokers (the servers that store Kafka data).
 - **HDFS**, the Hadoop file system, replicates every block to multiple nodes
 - **Object stores** (eg. **S3**) replicate objects across regions.
-- **Consensus algorithms** (eg. **Raft** and **Paxos**), which let several servers agree on the same sequence of changes, replicate a state machine rather than a table.
+- [**Consensus algorithms**](./consensus.md) (eg. **Raft** and **Paxos**), which let several servers agree on the same sequence of changes, replicate a state machine rather than a table.
 - **Redundancy**, meanwhile, applies to any component at all
   - a spare server, a second power supply, a standby load balancer, another data center.
 - So the line between them is not "components versus databases".
@@ -64,26 +83,8 @@ more on [Replication Methods](./replication-methods.md)
 
 ## Replication Lag
 
-- **Replication lag** is how far a follower is behind the leader
-- measured in time or in writes.
-- With asynchronous replication, the lag is also roughly the amount of data you lose if the leader dies and that follower is promoted.
-
-### Example
-
-- Assume the leader takes 2,000 writes per second.
-- The writes at risk are the write rate times the lag:
-
-
-| Lag       | Writes acknowledged but not yet on the follower |
-| ----------- | ------------------------------------------------- |
-| 50 ms     | 100                                             |
-| 500 ms    | 1,000                                           |
-| 5 seconds | 10,000                                          |
-
-- Lag is not a fixed number. It grows during load spikes and while a follower is busy, which is exactly when failures are more likely.
-- If the leader crashes and that follower is promoted, those writes are gone, even though the clients were told "saved".
-- So "async replication" is not a complete answer.
-- The complete answer states how much loss is acceptable for this data: "a lost like on a post is fine, a lost payment is not".
+- A follower can fall behind the leader, which causes stale reads and lost writes on failover.
+- See [Replication Lag](./replication-lag.md).
 
 ## Failure Modes
 
@@ -110,33 +111,17 @@ flowchart TD
 #### Two things go wrong here
 
 - the **lost tail of writes**
-- **Old leader coming back**: If the old leader was only cut off from the network and not really dead, it may keep accepting writes while the new leader does the same.
-  - That is **split brain**. two nodes that both believe they are the leader, with data that diverges.
+- **Old leader coming back**, which leaves two leaders: [split brain](./split-brain.md).
 
 #### The standard defenses
 
 - Synchronous or semi-synchronous replication to at least one follower,
   - and failover promotes a follower that confirmed every acknowledged write.
-- Consensus for leadership, such as Raft, so only a majority can elect a leader.
-- Fencing: each new leader gets a higher term number, and storage rejects writes that carry an old one.
-
-## Reading from followers
-
-- Replication lag also causes stale reads
-  - a user updates their profile, the next page load reads from a follower, and the old value appears.
-- Three standard fixes, each with a cost:
-  - Read your own writes from the leader
-    - for a short time after a user writes, send that user's reads to the leader.
-    - This is simple, but it adds load on the leader.
-  - Version tracking
-    - the client remembers the log position of its last write.
-    - A follower serves the read only once it has caught up to that position.
-  - Monotonic reads
-    - pin each user to one follower, so they never see data move backward in time.
+- [Consensus](./consensus.md) for leadership, and [fencing tokens](./fencing-tokens.md) on writes.
 
 ## Trade-offs
 
-### Pro
+### Pros
 
 - **Improves availability**: Replication ensures that if one part of the system fails, others can take over
 - **Improves read scaling**: Reads go to the replicas which can be scaled independently.
@@ -144,7 +129,7 @@ flowchart TD
 - Durability across node failures
 - **Nearby replicas cut read latency**: By keeping copies close to where they're needed, it makes access faster and more efficient.
 
-### Con
+### Cons
 
 - Replication lag causes stale reads
 - Failover and conflict handling add complexity

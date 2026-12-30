@@ -1,5 +1,19 @@
 # Rate Limiter
 
+> Count each client's requests and refuse the ones above an agreed limit.
+
+## Table of Contents
+
+- [What is it](#what-is-it)
+- [When to use it](#when-to-use-it)
+- [Rate Limiting Algorithms](#rate-limiting-algorithms)
+- [A limit is two numbers: rate and burst](#a-limit-is-two-numbers-rate-and-burst)
+- [Distributed rate limiting](#distributed-rate-limiting)
+- [Failure Modes](#failure-modes)
+    - [The Lost Update](#the-lost-update)
+    - [Cost of Shared Store](#cost-of-shared-store)
+- [Sources](#sources)
+
 ## What is it
 
 - A **Rate Limiter** counts the requests each client makes and refuses the ones above an agreed limit. 
@@ -31,18 +45,10 @@ more at [Rate Limiting Algorithms](./rate-limiting-algorithms.md)
 - In any period of T seconds, it can send at most $20 + 10 x T$ requests.
 - Over one minute that is 620, against an average of 600.
 
-#### Fixed windows get this wrong
+#### Window counters
 
-- With a limit of 100 per minute, a client can send 100 requests in the last second of one window and 100 more in the first second of the next.
-- That is 200 requests in two seconds, twice the limit you meant.
-
-#### Sliding window counter fixes that cheaply
-
-- It keeps only two counts: the previous window and the current one. 
-- Assume a limit of 100 per minute, 80 requests in the previous minute, 30 so far in the current minute, and that we are 15 seconds into it. 
-- The previous window still covers 75% of the last 60 seconds, so the estimate is 80 x 0.75 + 30 = 90.
-- The request is allowed. 
-- The estimate assumes the previous minute's requests were spread evenly, which is close enough for most limits.
+- A fixed window can let through twice the limit at its boundary, and a sliding window counter fixes that cheaply.
+- See [Fixed window counter](./rate-limiting-algorithms.md#fixed-window-counter) and [Sliding window counter](./rate-limiting-algorithms.md#sliding-window-counter).
 
 ## Distributed rate limiting
 
@@ -77,10 +83,7 @@ more at [Rate Limiting Algorithms](./rate-limiting-algorithms.md)
         - Fewer round trips, slightly less accurate.
     - **Local limits**. With 10 servers, each allows one tenth of the limit. 
         - No round trips, but it breaks when the load balancer spreads one client unevenly.
-- Then decide what happens when the store is unreachable.
-- Most systems fail open, allowing traffic without limits for a short time, because rejecting everything is a full outage. 
-- Login limits are an exception worth naming. 
-    - They often fail closed, since they protect against guessing attacks.
+- Then decide what happens when the store is unreachable: [fail open or fail closed](./fail-open-vs-closed.md). Most limits fail open, while login limits often fail closed.
 
 ---
 

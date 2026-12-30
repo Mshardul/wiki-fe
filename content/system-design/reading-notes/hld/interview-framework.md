@@ -1,17 +1,31 @@
 # Interview Framework
 
+> Seven steps for a system design round, and how long to spend on each.
+
+## Table of Contents
+
+- [Interview Pacing](#interview-pacing)
+- [1. Requirements and Scope](#1-requirements-and-scope)
+- [2. Estimation](#2-estimation)
+- [3. API](#3-api)
+- [4. Data Model](#4-data-model)
+- [5. HLD](#5-hld)
+- [6. Deep Dive](#6-deep-dive)
+- [7. Bottlenecks and Trade-Offs](#7-bottlenecks-and-trade-offs)
+- [Sources](#sources)
+
 ## Interview Pacing
 
 Common pacing for a 45-min round with 7 steps
 
 | Step No. | Step | Description | Time |
 | --- | --- | --- | --- |
-| 1 | Requirements and Scope | Clarify functional and non-functional needs. Agree on what in in/out of scope | 05 mins |
+| 1 | Requirements and Scope | Clarify functional and non-functional needs. Agree on what is in/out of scope | 05 mins |
 | 2 | Estimation | Back-of-the-envelope traffic, storage, bandwidth | 03 mins |
 | 3 | API | Define the core endpoints | 04 mins |
 | 4 | Data Model | Entities, relationships, store that fits the access patterns | 05 mins |
 | 5 | HLD | Draw the main components and the request flow | 10 mins |
-| 6 | Deep Dive | Go deep on 1-2 components the interviewer care about | 13 mins |
+| 6 | Deep Dive | Go deep on 1-2 components the interviewer cares about | 13 mins |
 | 7 | Bottleneck & Trade-Offs | Identify what breaks first at scale and how would you fix it | 05 mins |
 
 ## 1. Requirements and Scope

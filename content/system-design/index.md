@@ -107,9 +107,10 @@ Notes from external HLD articles and courses, kept in the order they were read. 
 | [System Design Heuristic](./reading-notes/hld/system-design-heuristic.md) | Problem-to-fix lookup table |
 | [Latency](./reading-notes/hld/latency.md) | Round trips, human threshold, twelve ways to cut latency |
 | [Scalability](./reading-notes/hld/scalability.md) | Scaling techniques and principles |
-| [Horizontal Scalability](./reading-notes/hld/horizontal-scalability.md) | Adding more servers (stub) |
-| [Vertical Scalability](./reading-notes/hld/vertical-scalability.md) | Adding resources to one server (stub) |
-| [Caching](./reading-notes/hld/caching.md) | Where caches live, read and write strategies, sizing by miss rate, metrics, failure modes |
+| [Horizontal Scalability](./reading-notes/hld/horizontal-scalability.md) | Adding more servers |
+| [Vertical Scalability](./reading-notes/hld/vertical-scalability.md) | Adding resources to one server |
+| [Monolith vs Microservices](./reading-notes/hld/monolith-vs-microservices.md) | One deployable unit or many services |
+| [Caching](./reading-notes/hld/caching.md) | Where caches live, types of caching, sizing by miss rate, metrics, failure modes |
 | [Cache Eviction](./reading-notes/hld/cache-eviction.md) | LRU, LFU, FIFO, random |
 | [Cache Invalidation](./reading-notes/hld/cache-invalidation.md) | Purge, refresh, ban, TTL expiration, stale-while-revalidate |
 | [Content Delivery Network (CDN)](./reading-notes/hld/content-delivery-network.md) | PoPs, routing, push vs pull, offload sizing |
@@ -117,26 +118,53 @@ Notes from external HLD articles and courses, kept in the order they were read. 
 | [Load Balancing](./reading-notes/hld/load-balancing.md) | Health checks, session persistence, N-1 capacity planning |
 | [Load Balancing Algorithms](./reading-notes/hld/load-balancing-algorithms.md) | Static and dynamic algorithms compared |
 | [Types of Load Balancers](./reading-notes/hld/load-balancer-types.md) | Hardware, software, cloud, DNS, L4 vs L7, anycast |
-| [Reverse Proxy](./reading-notes/hld/reverse-proxy.md) | Definition only (stub) |
+| [Reverse Proxy](./reading-notes/hld/reverse-proxy.md) | What it is and the building blocks that are reverse proxies |
 | [Rate Limiter](./reading-notes/hld/rate-limiter.md) | Rate and burst, distributed limiting, failure modes |
 | [Rate Limiting Algorithms](./reading-notes/hld/rate-limiting-algorithms.md) | Token bucket, leaky bucket, fixed and sliding windows |
 | [Message Queue](./reading-notes/hld/message-queue.md) | Delivery guarantees, backlog sizing, poison messages |
-| [Replication](./reading-notes/hld/replication.md) | Replication lag, failover, reading from followers |
+| [Replication](./reading-notes/hld/replication.md) | When to replicate, replication vs redundancy, failover |
 | [Replication Methods](./reading-notes/hld/replication-methods.md) | Synchronous, asynchronous, semi-synchronous |
 | [Replication Models](./reading-notes/hld/replication-models.md) | Single leader, multi leader, leaderless |
+| [Replication Lag](./reading-notes/hld/replication-lag.md) | Stale reads and their fixes, writes at risk on failover |
 | [Partitioning](./reading-notes/hld/partitioning.md) | Horizontal vs vertical partitioning |
-| [Partitioning Methods](./reading-notes/hld/partitioning-methods.md) | Empty (stub) |
-| [Sharding](./reading-notes/hld/sharding.md) | Shard count, shard key, hot shards, resharding |
+| [Sharding](./reading-notes/hld/sharding.md) | Why and when, routing layer, shard count, hot shards, cross-shard problems |
+| [Shard Key](./reading-notes/hld/shard-key.md) | Choosing the key, single-shard and scatter-gather queries |
 | [Sharding Strategies](./reading-notes/hld/sharding-strategies.md) | Range, hash, consistent, directory, geo |
-| [Database Sharding](./reading-notes/hld/database-sharding.md) | Why sharding, routing layer, logical vs physical shards |
+| [Resharding](./reading-notes/hld/resharding.md) | Rebalancing, logical and physical shards |
 | [Consistent Hashing](./reading-notes/hld/consistent-hashing.md) | Hash ring, virtual nodes, keys moved on resize |
-| [Consistency Models](./reading-notes/hld/consistency-models.md) | Linearizable to eventual, anomalies, replication lag fixes |
+| [Consistency Models](./reading-notes/hld/consistency-models.md) | Linearizable to eventual, anomalies |
 | [CAP Theorem](./reading-notes/hld/cap-theorem.md) | CP vs AP, choosing per operation |
 | [PACELC Theorem](./reading-notes/hld/pacelc-theorem.md) | Latency vs consistency in normal operation, system classification |
-| [Database Indexing](./reading-notes/hld/database-indexing.md) | B-tree lookups, selectivity, composite and clustered indexes |
-| [Database Indexes Data Structures](./reading-notes/hld/database-indexes-data-structures.md) | B-tree, hash, bitmap, R-tree, GIN, GiST |
-| [B-Tree](./reading-notes/hld/b-tree.md) | Empty (stub) |
-| [Sources](./reading-notes/hld/sources.md) | Empty (stub) |
+| [Database Indexing](./reading-notes/hld/database-indexing.md) | When to add an index, selectivity, clustered indexes |
+| [Database Indexes Data Structures](./reading-notes/hld/database-indexes-data-structures.md) | Hash, bitmap, R-tree, inverted, GIN, GiST |
+| [B-Tree](./reading-notes/hld/b-tree.md) | Pages, fan-out, why a lookup takes few reads |
+| [Composite Indexes](./reading-notes/hld/composite-indexes.md) | Leftmost-prefix rule, column order, covering indexes |
+| [LSM Tree](./reading-notes/hld/lsm-tree.md) | Empty (stub) |
+| [Write-ahead Log](./reading-notes/hld/write-ahead-log.md) | Log before apply, fsync policy, recovery time |
+| [Checksums](./reading-notes/hld/checksums.md) | Detecting corruption, end-to-end checks, scrubbing, Merkle trees |
+| [Failure Detection](./reading-notes/hld/failure-detection.md) | Timeouts, false positives, matching the timeout to the cost of the action |
+| [Heartbeat](./reading-notes/hld/heartbeat.md) | Interval, missed count, detection timeout |
+| [Leader Election](./reading-notes/hld/leader-election.md) | Election through a coordination service, failover gap, zombie leader |
+| [Distributed Locking](./reading-notes/hld/distributed-locking.md) | Lock stores, TTL sizing, the safety problem |
+| [Quorum](./reading-notes/hld/quorum.md) | R + W > N, failures tolerated, why overlap is not linearizability |
+| [Consensus](./reading-notes/hld/consensus.md) | Raft and Paxos (stub) |
+| [Fencing Tokens](./reading-notes/hld/fencing-tokens.md) | Rejecting writes from a replaced leader or lock holder |
+| [Leases](./reading-notes/hld/leases.md) | Authority that expires unless renewed |
+| [Split Brain](./reading-notes/hld/split-brain.md) | Two leaders, how it happens and the defenses |
+| [Timeouts](./reading-notes/hld/timeouts.md) | Why timeouts shrink inward, links to detection timeouts |
+| [Retries](./reading-notes/hld/retries.md) | Retry amplification, retry budget, backoff with jitter |
+| [Circuit Breaker](./reading-notes/hld/circuit-breaker.md) | When to stop calling a failing dependency (stub) |
+| [Fail Open vs Fail Closed](./reading-notes/hld/fail-open-vs-closed.md) | What to do with requests when a dependency is down |
+| [Backpressure](./reading-notes/hld/backpressure.md) | Bounded buffers, load shedding, waiting time |
+| [Idempotency](./reading-notes/hld/idempotency.md) | Idempotency keys, how long to keep them, the effect and record gap |
+| [Delivery Guarantees](./reading-notes/hld/delivery-guarantees.md) | At most once, at least once, exactly once |
+| [Proxies](./reading-notes/hld/proxies.md) | Forward and reverse proxies, what terminating a connection changes |
+| [API Gateway](./reading-notes/hld/api-gateway.md) | Cross-cutting concerns, the cost of being on every request's path |
+| [Real Time Updates Strategies](./reading-notes/hld/real-time-updates-strategies.md) | Polling, SSE, WebSockets, the reconnect storm |
+| [Anycast](./reading-notes/hld/anycast.md) | One address announced from many locations |
+| [Caching Strategies](./reading-notes/hld/caching-strategies.md) | Cache-aside, read-through, write-through, write-back, write-around |
+| [Cache Stampede](./reading-notes/hld/cache-stampede.md) | An expired hot key and the standard fixes |
+| [Bloom Filters](./reading-notes/hld/bloom-filters.md) | Certainly absent or probably present, bits per key, the overfilled filter |
 
 ---
 

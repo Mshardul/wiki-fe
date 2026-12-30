@@ -1,6 +1,19 @@
 # Rate Limiting Algorithms
 
-## Overview
+> The counting methods a rate limiter can use, and how to choose between them.
+
+## Table of Contents
+
+- [What is it](#what-is-it)
+- [Token bucket](#token-bucket)
+- [Leaky bucket](#leaky-bucket)
+- [Fixed window counter](#fixed-window-counter)
+- [Sliding window log](#sliding-window-log)
+- [Sliding window counter](#sliding-window-counter)
+- [How to choose](#how-to-choose)
+- [Sources](#sources)
+
+## What is it
 
 - Which counting algorithm a rate limiter should use is decided by 
     - the burst you allow, and 
@@ -59,7 +72,7 @@
 - Assume a limit of 100 per minute.
 - A client sends 100 requests at 11:00:59, and 100 more at 11:01:00.
 - The counter reset in between.
-- 200 passed inside about 200 seconds.
+- That is 200 requests in two seconds, twice the limit you meant.
 
 #### Properties
 
@@ -93,7 +106,13 @@
 
 - Keep the current window count and the previous one.
 - Weight the previous count by how much of it still overlaps the moving window, then add the current count. 
-    - eg. If 25% of the last minute overlaps and it saw 80 requests, you count 20 from it plus the current minute. 
+
+#### Example
+
+- Assume a limit of 100 per minute, 80 requests in the previous minute, 30 so far in the current minute, and that we are 15 seconds into it. 
+- The previous window still covers 75% of the last 60 seconds, so the estimate is 80 x 0.75 + 30 = 90.
+- The request is allowed. 
+- The estimate assumes the previous minute's requests were spread evenly, which is close enough for most limits.
 
 #### Properties
 
@@ -108,7 +127,7 @@
 
 ```mermaid
 flowchart TD
-    A{Must busts be allowed?}
+    A{Must bursts be allowed?}
     B[Token Bucket \n 2 numbers per key]
     C[Leaky Bucket \n Queue at a fixed rate]
     D{How much memory per client?}

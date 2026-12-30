@@ -1,15 +1,56 @@
 # Sharding
 
+> Split the rows of a database across separate servers, so writes and storage can grow past one machine.
+
+## Table of Contents
+
+- [What is it](#what-is-it)
+- [When to use it](#when-to-use-it)
+    - [The Problem with single Database](#the-problem-with-single-database)
+    - [The Shift to Horizontal Scaling](#the-shift-to-horizontal-scaling)
+- [How it works](#how-it-works)
+    - [The Routing Layer](#the-routing-layer)
+- [v/s Replication](#vs-replication)
+- [Shard Key](#shard-key)
+- [Sharding Strategies](#sharding-strategies)
+- [Resharding](#resharding)
+- [Numbers](#numbers)
+    - [Working Example](#working-example)
+- [Failure Modes](#failure-modes)
+    - [The hot Shard](#the-hot-shard)
+    - [Complex Database Joins](#complex-database-joins)
+    - [Distributed Transactions](#distributed-transactions)
+    - [Secondary Indexes and Unique IDs](#secondary-indexes-and-unique-ids)
+- [Sources](#sources)
+
 ## What is it
 
 - Sharding is Horizontal [Partitioning](./partitioning.md) across separate Database servers, called **Shards**
 - Each Shard holds a subset of rows.
-- This is how writes and storages are scaled past the limits of one machine.
+- Each server operates its own hardware and manages only its specific assigned portion of the data.
+- This is how writes and storage are scaled past the limits of one machine.
+
+## When to use it
+
+- Data no longer fits on one machine, or will not fit soon.
+- Write throughput exceeds what one primary can absorb, even after tuning.
+- Read replicas and Caching have already been tried, and the bottleneck is still the primary.
+- You want failures to stay local, so one bad Shard affects only its own slice of users.
+
+### The Problem with single Database
+
+- A Traditional Database lives on a single physical server.
+- When the dataset grows, the standard approach is Vertical Scaling.
+- One machine can only grow so far: see [Vertical Scalability](./vertical-scalability.md).
+
+### The Shift to Horizontal Scaling
+
+- Instead of building one massive machine, connect many machines together.
+- Database Sharding is the ultimate realization of Horizontal Scaling for persistent data storage.
 
 ## How it works
 
-- Every row has a **Shard Key**.
-- System uses this field to decide which shard owns the row.
+- Every row has a **Shard Key**, which decides the Shard that owns it.
 - A Router, a Client library, or the Database itself turns the key into a Shard.
 
 ```mermaid
@@ -26,6 +67,16 @@ flowchart LR
     D ---> |Keys Q-Z| S3
 ```
 
+### The Routing Layer
+
+- When the app needs to read a specific data row, it must know exactly which physical server holds that exact row.
+- The system requires a highly deterministic set of rules to route data accurately.
+- To establish these routing rules, the architecture introduces an intermediate software component.
+- This dedicated component sits directly between the app code and the DB cluster, commonly known as **The Routing Layer**.
+- When an incoming query arrives, the routing layer intercepts it immediately.
+- The routing software then runs a specific mathematical calculation to determine the correct hardware destination.
+- Once the software calculates the exact server address, it forwards the query directly to that specific machine.
+
 ## v/s Replication
 
 - Replication copies the same data to more machines.
@@ -35,14 +86,21 @@ flowchart LR
 - Real systems usually do both.
     - Each Shard is a small replicated group.
 
-## When to use it
+## Shard Key
 
-- Data no longer fits on one machine, or will not fit soon.
-- Write throughput exceed what one primary can absorb, even after tuning.
-- Read replicas and Caching have already been tried, and the bottleneck is still the primary.
-- You want failures to stay local, so one bad Shard affects only its own slice of users.
+- A query with the Shard Key goes to one Shard; without it, to every Shard.
+- See [Shard Key](./shard-key.md).
 
-## How many Shards?
+## Sharding Strategies
+
+- [Sharding Strategies](./sharding-strategies.md)
+
+## Resharding
+
+- Shards fill up and fall out of balance, and the data has to move.
+- See [Resharding](./resharding.md).
+
+## Numbers
 
 - Size the Shard count from both Storage and Writes, then take the larger.
 
@@ -59,37 +117,6 @@ flowchart LR
 | Storage (after growth) | $\frac{40TB}{2TB}$ | $20$ |
 | Peak Writes | $\frac{50,000}{5,000}$ | $10$ |
 
-- A common technique is to create many more logical partitions than machines.
-    - eg. 1024 logical partitions placed on 20 machines.
-- Redis cluster uses a version of this idea with 16,384 fixed hash slots.
-- When you add a machine later, move whole partition and never rehash individual keys.
-
-## Sharding Strategies
-
-- [Sharding Strategies](./sharding-strategies.md)
-
-## Shard Key
-
-- Every query in a sharded system is one of 2 kinds
-    - **Single-shard:** Query includes the Shard Key, so the router sends it to exactly one Shard.
-    - **Scatter-Gather:** Query doesn't include the Shard Key, so the router sends it to every Shard and merges the result.
-
-### Scatter-Gather Query
-
-- costs more than it looks.
-- uses work on every shard and its latency is set by the slowest Shard.
-- Suppose each Shard has a 1% chance of a slow response.
-- A Query that touches 20 shards waits on at least 1 slow shard with probability of $[1-(0.99^{20})] \equiv 18\%$
-- A rare slow response on 1 machine becomes a common one across 20.
-- Name the main Queries that become Scatter-Gather, and discuss how you serve them.
-    - A common answer is a separate index or a search system built from a change stream.
-
-### Choosing a Shard Key
-
-- Choose Shard Key from the most frequent query, not from the data model.
-    - For a chat system the main query is "load messages in this conversation". So, shard by `conversation_id`.
-    - For an order system, the main query is "show this customer's orders". So, shard by `customer_id`.
-
 ## Failure Modes
 
 ### The hot Shard
@@ -97,6 +124,10 @@ flowchart LR
 - A good key spreads load evenly on average.
 - A **Hot Key** is a single key that receives far more traffic than the others.
 - eg. A famous account, a viral post, a flash sale item all create Hot Keys.
+- A **Data Hotspot** occurs when one single Shard receives drastically more traffic than the others.
+- Hotspots almost always happen with poor shard key choices.
+- Fixing a Hotspot requires aggressive data migration and constant system monitoring.
+    - carefully analyze data access patterns to prevent these isolated hardware failures.
 
 #### Standard fixes
 
@@ -113,18 +144,24 @@ flowchart LR
 - For keys that are hot for reads, put a [Cache](./caching.md) in front.
 - So most reads never reach the Shards.
 
-## Resharding
+### Complex Database Joins
 
-- Shards fill up and you need to move the data.
-- With `hash(key)%N`, changing `N` from `10` to `11` moves about 10 of every 11 keys ($\equiv 91\%$ of the data).
-- That is why systems use Consistent Hashing or fixed Logical Partitions instead.
-- Either way, a migration copies data while it is being written.
-- Plan for a double-write or change-capture phase, then a final switch of the routing table.
+- Joining data across different Database tables becomes incredibly difficult.
+- The router must fetch data from both servers and combine it manually.
+- This manual combination requires massive processing power and causes slow app response times.
 
-## Possible Problems
+### Distributed Transactions
 
+- A Transaction strictly ensures that multiple Database operations succeed together or fail together as a single unit.
+    - guarantees perfect data consistency.
 - **Cross-Shard Transactions**: A write that touches 2 Shards needs a distributed transaction or a design that avoids it.
-- **Secondary Indexes**: An index local to each Shard makes lookups by other fields [Scatter-Gather](#scatter-gather-query). A global index avoids that, but every write then updates 2 places.
+- Coordinating a transaction across multiple physical servers requires complex distributed protocols.
+- The routing layer must ask all involved servers to carefully prepare for the data write, and must wait for confirmation messages from every single server.
+- These distributed protocols slow down Database write operations significantly due to network latency.
+
+### Secondary Indexes and Unique IDs
+
+- **Secondary Indexes**: An index local to each Shard makes lookups by other fields [Scatter-Gather](./shard-key.md#scatter-gather-query). A global index avoids that, but every write then updates 2 places.
 - **Unique IDs**: Auto-increment doesn't work across Shards, so you need an ID scheme that is unique everywhere.
 
 ---
@@ -132,3 +169,4 @@ flowchart LR
 ## Sources
 
 - https://github.com/design-gurus/grokking-system-design/blob/main/patterns/sharding-partitioning.md
+- https://www.designgurus.io/blog/database-sharding-guide-2026

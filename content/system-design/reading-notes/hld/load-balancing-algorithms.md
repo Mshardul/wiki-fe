@@ -1,5 +1,20 @@
 # Load Balancing Algorithms
 
+> The rules a load balancer uses to pick a server.
+
+## Table of Contents
+
+- [Static Load Balancing Algorithms](#static-load-balancing-algorithms)
+    - [Round Robin Algorithm](#round-robin-algorithm)
+    - [Weighted Round Robin Algorithm](#weighted-round-robin-algorithm)
+    - [IP Hash Algorithm](#ip-hash-algorithm)
+- [Dynamic Load Balancing Algorithms](#dynamic-load-balancing-algorithms)
+    - [Least Connection Algorithm](#least-connection-algorithm)
+    - [Weighted Least Connection Algorithm](#weighted-least-connection-algorithm)
+    - [Least Response Time Algorithm](#least-response-time-algorithm)
+- [Power of Two Choices](#power-of-two-choices)
+- [Sources](#sources)
+
 ## Static Load Balancing Algorithms
 
 - distribute network traffic based on fixed Mathematical rules
@@ -56,7 +71,7 @@
 
 > map a key to a server consistently.
 
-- routes Network traffic based on the Network addresss of the incoming client.
+- routes Network traffic based on the Network address of the incoming client.
 - [Load Balancer](./load-balancing.md) reads IP Address from incoming Network packet header.
 - A Mathematical function (called Hash function) converts it into a fixed numerical value.
 - Load Balancer applies a Mathematical modulo operation of this resulting value against the total number of servers.

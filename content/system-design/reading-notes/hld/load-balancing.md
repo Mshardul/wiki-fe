@@ -1,8 +1,26 @@
 # Load Balancing
 
-> spread incoming traffic across multiple servers so no single one is overwhelmed, and so the system stays available when a server fails.
+> Spread incoming traffic across multiple servers so no single one is overwhelmed, and so the system stays available when a server fails.
 
-## What is a Load Balancer
+## Table of Contents
+
+- [What is it](#what-is-it)
+- [When to use it](#when-to-use-it)
+- [How it works](#how-it-works)
+    - [Example](#example)
+- [Advanced Background Features](#advanced-background-features)
+    - [Active Server Health Checks](#active-server-health-checks)
+    - [SSL Termination](#ssl-termination)
+    - [Session Persistence](#session-persistence)
+    - [Ensuring High System Availability](#ensuring-high-system-availability)
+- [Numbers](#numbers)
+    - [Example: Server Planning (number and capacity)](#example-server-planning-number-and-capacity)
+    - [Example: Health Checks](#example-health-checks)
+- [Failure Modes](#failure-modes)
+    - [Cascading removal](#cascading-removal)
+- [Sources](#sources)
+
+## What is it
 
 - **Load Balancer** is a dedicated software component or a specialized physical network device, that sits in front of a pool of Backend servers.
 - It acts as a single point of entry that distributes all incoming network traffic among the servers in the pool.
@@ -14,26 +32,27 @@
   - **Scalability:** add more servers behind it.
   - **Availability:** routes around unhealthy servers.
   - **Security**: due to the architectural separation.
-- can work at 2 layers
+- can work at 2 layers (see [Types of Load Balancers](./load-balancer-types.md))
   - Transport Layer (L4): sees only IP Addresses and Ports.
   - Application Layer (L7): reads HTTP Attributes (eg. paths, headers)
 - does 2 jobs at once
   - chooses a server for each request
   - decides which server may receive requests at all, using [health checks](#active-server-health-checks)
 
-## Behind the Scenes
+## When to use it
+
+- any service that runs on more than 1 instance.
+- when you need Horizontal Scaling and zero-downtime deploys
+- when you want health checks to remove failed instances automatically.
+
+## How it works
 
 - Load Balancer receives every single client request and decides which Backend Server should process it.
 - For routing decision, Load Balancer relies on specific Mathematical rules.
   - Set of such rules are called [Load Balancing Algorithms](./load-balancing-algorithms.md)
 - Load Balancer maintains a list of all available Backend Servers in its memory.
   - This list of active machines is called a "Server Pool" or "Cluster"
-- Load Balancer constantly monitors servers to ensure they are online and ready to accept traffic
-  - By sending regular automated network requests called "Health Checks".
-  - A "Health Check" is a tiny packet of data sent to verify server availability.
-- If a server fails to respond to a health check, Load Balancer marks that machine as unhealthy.
-  - Routing software immediately stops sending new request to broken server.
-  - Once server recovers and passes health check, it is added back into the active rotation.
+- Load Balancer sends traffic only to servers that pass its [Active Server Health Checks](#active-server-health-checks).
 - Load Balancer reads the request data and inspects its own internal configuration settings.
 - It then runs the chosen Load Balancing Algo to select best server.
   - Request is forwarded to the server over an internal network connection.
@@ -54,12 +73,6 @@
 - Load Balancer forwards that response back through the original connection to the Browser.
 
 > Backend Server never communicates directly with public internet at any point.
-
-## When to use it
-
-- any service that runs on more than 1 instance.
-- when you need Horizontal Scaling and zero-downtime deploys
-- when you want health checks to remove failed instances automatically.
 
 ## Advanced Background Features
 
@@ -130,18 +143,13 @@
 - To prevent this, gateways are deployed in Active-Passive configuration.
 - Set up 2 completely identical gateways at the exact same time.
     - Primary active unit handles all incoming internet traffic constantly.
-    - Secondary unit constantly monitor the active unit using a direct heartbeat network connection.
+    - Secondary unit constantly monitor the active unit using a direct [heartbeat](./heartbeat.md) network connection.
 - If primary gateway loses power, continuous heartbeat signal stops immediately.
 - Secondary Gateway detects this sudden silence instantly.
     - It automatically takes over the primary network address and begins routing the internet traffic.
+- The pair can also run active-active; use DNS or a floating IP to fail over.
 
-### Avoiding a Single Point of Failure
-
-- Load Balancer itself must not be a single point of failure.
-- Run it in a redundant pair (active-passive or active-active) and use DNS or a floating IP to fail over.
-
-
-## Capacity Planning
+## Numbers
 
 > plan for the server you will lose.
 > A pool is not sized for normal traffic. It is sized for "Normal traffic minus 1" server
@@ -158,7 +166,7 @@
 | 6 | 1,333 (53%) | 1,600 (64%) |
 
 - 4 servers look comfortable at 80%, but they are not.
-- The first failure pushes the other 3 past theirs limit.
+- The first failure pushes the other 3 past their limit.
 - The rule is simple: with N servers, keep each one below $\frac{N-1}{N}$ of its capacity.
 - Similarly, plan accordingly for multiple availability zones.
 
@@ -173,6 +181,11 @@
 - shorter interval detects failure faster, but they can also remove a server after one slow response.
 - Passive checks help here
     - Load Balancer watches real responses and ejects a server that returns many errors.
+
+## Failure Modes
+
+### Cascading removal
+
 - The health checker makes it worse.
 - It treats slow servers as dead servers and removes capacity exactly when capacity is short.
 

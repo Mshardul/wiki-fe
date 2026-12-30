@@ -2,9 +2,29 @@
 
 > Spread traffic by network address or by what each request actually asks for 
 
+## Table of Contents
+
+- [What is it](#what-is-it)
+- [Type Groups](#type-groups)
+- [How to choose](#how-to-choose)
+    - [One Question shortcut](#one-question-shortcut)
+- [Types in Detail](#types-in-detail)
+    - [Hardware Load Balancer](#hardware-load-balancer)
+    - [Software Load Balancer](#software-load-balancer)
+    - [Cloud-based Load Balancer](#cloud-based-load-balancer)
+    - [DNS Load Balancer](#dns-load-balancer)
+    - [Global Server Load Balancer](#global-server-load-balancer)
+    - [Transport Layer (L4) Load Balancer](#transport-layer-l4-load-balancer)
+    - [Application Layer (L7) Load Balancer](#application-layer-l7-load-balancer)
+    - [Anycast](#anycast)
+    - [Hybrid Load Balancing](#hybrid-load-balancing)
+- [Sources](#sources)
+
+## What is it
+
 - A [Load Balancer](./load-balancing.md) spreads traffic over many servers.
-- [Layer 4 (the Transport Layer) Load Balancer](#transport-layer-l4) forwards packets by IP Address and port
-- [Layer 7 (the Application Layer) Load Balancer](#application-layer-l7) reads the HTTP request so it can route on the path, a header, or a cookie.
+- [Layer 4 (the Transport Layer) Load Balancer](#transport-layer-l4-load-balancer) forwards packets by IP Address and port
+- [Layer 7 (the Application Layer) Load Balancer](#application-layer-l7-load-balancer) reads the HTTP request so it can route on the path, a header, or a cookie.
 
 ## Type Groups
 
@@ -14,7 +34,7 @@
     - [Software Load Balancer](#software-load-balancer)
     - [Cloud-based Load Balancer](#cloud-based-load-balancer)
 - "how far does it reach?"
-    - [DNS Load Balancer](#dns-load-balancer-1)
+    - [DNS Load Balancer](#dns-load-balancer)
     - [Global Server Load Balancer](#global-server-load-balancer)
 - "what does it read?"
     - [Transport Layer (L4)](#transport-layer-l4-load-balancer)
@@ -233,20 +253,8 @@ flowchart TD
 
 ### Anycast
 
-#### Properties
-
-- one address is announced from many locations
-- the network delivers to the closest one.
-
-#### Right when
-
-- for dropping a failed location quickly, with no client change
-    - just withdraw the assignment
-
-#### Wrong when
-
-- for picking a server
-    - Anycast knows nothing about load inside a location.
+- One address is announced from many locations, and the network delivers to the closest one.
+- See [Anycast](./anycast.md).
 
 ### Hybrid Load Balancing
 
@@ -255,7 +263,7 @@ flowchart TD
 
 #### Example
 
-- A large-scale online straming platform combines
+- A large-scale online streaming platform combines
     - hardware Load Balancer in their data centers for high-performance traffic distribution.
     - cloud-based Load Balancer for scalable content delivery
     - DNS Load Balancer for global traffic management.

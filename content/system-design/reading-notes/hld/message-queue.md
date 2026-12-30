@@ -2,6 +2,24 @@
 
 > Put a buffer between producers and consumers so work can be processed asynchronously and the two sides scale independently.
 
+## Table of Contents
+
+- [What is it](#what-is-it)
+- [When to use it](#when-to-use-it)
+    - [When not to use it](#when-not-to-use-it)
+- [How it works](#how-it-works)
+    - [Acknowledge after the work](#acknowledge-after-the-work)
+- [Delivery guarantees](#delivery-guarantees)
+- [v/s Publish-Subscribe](#vs-publish-subscribe)
+- [Numbers](#numbers)
+- [Failure Modes](#failure-modes)
+    - [The slow consumer that duplicates work](#the-slow-consumer-that-duplicates-work)
+    - [Poison Message](#poison-message)
+- [Trade-offs](#trade-offs)
+    - [Pros](#pros)
+    - [Cons](#cons)
+- [Sources](#sources)
+
 ## What is it
 
 - A **message queue** (or **broker**) accepts messages from producers and delivers them to consumers later. 
@@ -22,6 +40,20 @@ flowchart LR
     Q ---> C2
 ```
 
+## When to use it
+
+- Slow or spiky work that should not block the request path (sending email, encoding video, generating thumbnails).
+- Smoothing traffic bursts (the queue absorbs the spike, consumers drain it at a steady rate).
+- Fan-out, where one event triggers many independent actions.
+- Decoupling services so they can fail and scale independently.
+
+### When not to use it
+
+- Do not use it when the caller needs the result to continue. 
+    - eg. If checkout must know whether the card was charged before it shows the next page, a queue only adds a hop and a polling loop.
+
+## How it works
+
 ### Acknowledge after the work
 
 - A consumer receives a message, does the work, and then sends an acknowledgment (an "ack") to tell the broker it may forget the message.
@@ -35,32 +67,10 @@ flowchart LR
     - work done after the last commit is done again after a crash.
 - This is why "at least once" is the normal guarantee for almost every broker in production.
 
-## When to use it
-
-- Slow or spiky work that should not block the request path (sending email, encoding video, generating thumbnails).
-- Smoothing traffic bursts (the queue absorbs the spike, consumers drain it at a steady rate).
-- Fan-out, where one event triggers many independent actions.
-- Decoupling services so they can fail and scale independently.
-
-### When not to use it
-
-- Do not use it when the caller needs the result to continue. 
-    - eg. If checkout must know whether the card was charged before it shows the next page, a queue only adds a hop and a polling loop.
-
 ## Delivery guarantees
 
-### At most once
-
-- May lose messages, never duplicates
-
-### At least once
-
-- Never loses, may duplicate (consumers must be idempotent)
-- At least once plus idempotent consumers is the common, practical default.
-
-### Exactly once
-
-- No loss, no duplicates; hardest and most expensive
+- A queue can promise at most once, at least once or exactly once; at least once with idempotent consumers is the common default.
+- See [Delivery Guarantees](./delivery-guarantees.md).
 
 ## v/s Publish-Subscribe
 
@@ -73,7 +83,7 @@ flowchart LR
     - each consumer group tracks its own position, called an offset. 
     - A log lets a new consumer replay history, while a queue cannot, because the messages are already gone.
 
-## Sizing
+## Numbers
 
 > a queue turns overload into delay
 
@@ -129,14 +139,14 @@ flowchart LR
 
 ## Trade-offs
 
-### Pro
+### Pros
 
 - Producers stay fast during downstream slowness
 - Bursts are absorbed instead of dropped
 - Services fail and scale independently
 - Easy fan-out to new consumers
 
-### Con
+### Cons
 
 - Results arrive later, so the caller cannot use them
 - Duplicates are normal and consumers must handle them

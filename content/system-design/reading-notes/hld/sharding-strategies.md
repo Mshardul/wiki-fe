@@ -1,14 +1,25 @@
 # Sharding Strategies
 
+> The rules that map a row to a shard, and what each one is good at.
+
+## Table of Contents
+
+- [Range-based Sharding](#range-based-sharding)
+- [Hash-based Sharding](#hash-based-sharding)
+- [Consistent Hashing](#consistent-hashing)
+- [Directory-based Sharding](#directory-based-sharding)
+- [Geo-based Sharding](#geo-based-sharding)
+- [Sources](#sources)
+
 ## Range-based Sharding
 
 - Rows are cut into ordered ranges, and each range is one shard.
   - eg. [A-M], [N-Z]
-- best for Range and Time Scans, as it keep neighboring keys together.
+- best for Range and Time Scans, as it keeps neighboring keys together.
   - eg. orders from last week, logs from one hour
 - easily leads to uneven data distribution.
 - Watch out for hot ranges and uneven load.
-  - eg. Shard by timestamp and every write lands on the newest shard while the rest sit idle..
+  - eg. Shard by timestamp and every write lands on the newest shard while the rest sit idle.
 - To add a new Shard, just split 1 range.
 
 ## Hash-based Sharding
@@ -18,7 +29,7 @@
 - best for: point lookups and fixed shard count.
 - practically eliminates the dangerous hotspot problem.
 - hard to do range queries.
-- Resharding (Eg adding new server) is costly.
+- [Resharding](./resharding.md) (Eg adding new server) is costly.
 - Spreads writes evenly.
 
 ## Consistent Hashing

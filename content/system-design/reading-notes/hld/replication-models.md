@@ -1,5 +1,14 @@
 # Replication Models
 
+> Which nodes accept writes, and how the others get them.
+
+## Table of Contents
+
+- [Single leader (primary-replica)](#single-leader-primary-replica)
+- [Multi leader](#multi-leader)
+- [Leaderless (quorum)](#leaderless-quorum)
+- [Sources](#sources)
+
 ## Single leader (primary-replica)
 
 - Writes go to the leader, replicate to followers

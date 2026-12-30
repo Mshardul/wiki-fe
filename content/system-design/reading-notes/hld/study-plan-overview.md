@@ -1,5 +1,12 @@
 # Study Plan Overview
 
+> The order to read these notes in.
+
+## Table of Contents
+
+- [Flow](#flow)
+- [Sources](#sources)
+
 ## Flow
 
 - [Interview Framework](./interview-framework.md)
@@ -8,6 +15,8 @@
 - [Trade-offs Decision Guide](./trade-offs-decision-guide.md)
 - Core Patterns
     - [Caching](./caching.md)
+
+---
 
 ## Sources
 

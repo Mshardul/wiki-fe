@@ -393,19 +393,25 @@
           "title": "Horizontal Scalability",
           "path": "./content/system-design/reading-notes/hld/horizontal-scalability.md",
           "slug": "horizontal-scalability",
-          "description": "Adding more servers (stub)"
+          "description": "Adding more servers"
         },
         {
           "title": "Vertical Scalability",
           "path": "./content/system-design/reading-notes/hld/vertical-scalability.md",
           "slug": "vertical-scalability",
-          "description": "Adding resources to one server (stub)"
+          "description": "Adding resources to one server"
+        },
+        {
+          "title": "Monolith vs Microservices",
+          "path": "./content/system-design/reading-notes/hld/monolith-vs-microservices.md",
+          "slug": "monolith-vs-microservices",
+          "description": "One deployable unit or many services"
         },
         {
           "title": "Caching",
           "path": "./content/system-design/reading-notes/hld/caching.md",
           "slug": "caching",
-          "description": "Where caches live, read and write strategies, sizing by miss rate, metrics, failure modes"
+          "description": "Where caches live, types of caching, sizing by miss rate, metrics, failure modes"
         },
         {
           "title": "Cache Eviction",
@@ -453,7 +459,7 @@
           "title": "Reverse Proxy",
           "path": "./content/system-design/reading-notes/hld/reverse-proxy.md",
           "slug": "reverse-proxy",
-          "description": "Definition only (stub)"
+          "description": "What it is and the building blocks that are reverse proxies"
         },
         {
           "title": "Rate Limiter",
@@ -477,7 +483,7 @@
           "title": "Replication",
           "path": "./content/system-design/reading-notes/hld/replication.md",
           "slug": "replication",
-          "description": "Replication lag, failover, reading from followers"
+          "description": "When to replicate, replication vs redundancy, failover"
         },
         {
           "title": "Replication Methods",
@@ -492,22 +498,28 @@
           "description": "Single leader, multi leader, leaderless"
         },
         {
+          "title": "Replication Lag",
+          "path": "./content/system-design/reading-notes/hld/replication-lag.md",
+          "slug": "replication-lag",
+          "description": "Stale reads and their fixes, writes at risk on failover"
+        },
+        {
           "title": "Partitioning",
           "path": "./content/system-design/reading-notes/hld/partitioning.md",
           "slug": "partitioning",
           "description": "Horizontal vs vertical partitioning"
         },
         {
-          "title": "Partitioning Methods",
-          "path": "./content/system-design/reading-notes/hld/partitioning-methods.md",
-          "slug": "partitioning-methods",
-          "description": "Empty (stub)"
-        },
-        {
           "title": "Sharding",
           "path": "./content/system-design/reading-notes/hld/sharding.md",
           "slug": "sharding",
-          "description": "Shard count, shard key, hot shards, resharding"
+          "description": "Why and when, routing layer, shard count, hot shards, cross-shard problems"
+        },
+        {
+          "title": "Shard Key",
+          "path": "./content/system-design/reading-notes/hld/shard-key.md",
+          "slug": "shard-key",
+          "description": "Choosing the key, single-shard and scatter-gather queries"
         },
         {
           "title": "Sharding Strategies",
@@ -516,10 +528,10 @@
           "description": "Range, hash, consistent, directory, geo"
         },
         {
-          "title": "Database Sharding",
-          "path": "./content/system-design/reading-notes/hld/database-sharding.md",
-          "slug": "database-sharding",
-          "description": "Why sharding, routing layer, logical vs physical shards"
+          "title": "Resharding",
+          "path": "./content/system-design/reading-notes/hld/resharding.md",
+          "slug": "resharding",
+          "description": "Rebalancing, logical and physical shards"
         },
         {
           "title": "Consistent Hashing",
@@ -531,7 +543,7 @@
           "title": "Consistency Models",
           "path": "./content/system-design/reading-notes/hld/consistency-models.md",
           "slug": "consistency-models",
-          "description": "Linearizable to eventual, anomalies, replication lag fixes"
+          "description": "Linearizable to eventual, anomalies"
         },
         {
           "title": "CAP Theorem",
@@ -549,25 +561,181 @@
           "title": "Database Indexing",
           "path": "./content/system-design/reading-notes/hld/database-indexing.md",
           "slug": "database-indexing",
-          "description": "B-tree lookups, selectivity, composite and clustered indexes"
+          "description": "When to add an index, selectivity, clustered indexes"
         },
         {
           "title": "Database Indexes Data Structures",
           "path": "./content/system-design/reading-notes/hld/database-indexes-data-structures.md",
           "slug": "database-indexes-data-structures",
-          "description": "B-tree, hash, bitmap, R-tree, GIN, GiST"
+          "description": "Hash, bitmap, R-tree, inverted, GIN, GiST"
         },
         {
           "title": "B-Tree",
           "path": "./content/system-design/reading-notes/hld/b-tree.md",
           "slug": "b-tree",
+          "description": "Pages, fan-out, why a lookup takes few reads"
+        },
+        {
+          "title": "Composite Indexes",
+          "path": "./content/system-design/reading-notes/hld/composite-indexes.md",
+          "slug": "composite-indexes",
+          "description": "Leftmost-prefix rule, column order, covering indexes"
+        },
+        {
+          "title": "LSM Tree",
+          "path": "./content/system-design/reading-notes/hld/lsm-tree.md",
+          "slug": "lsm-tree",
           "description": "Empty (stub)"
         },
         {
-          "title": "Sources",
-          "path": "./content/system-design/reading-notes/hld/sources.md",
-          "slug": "sources",
-          "description": "Empty (stub)"
+          "title": "Write-ahead Log",
+          "path": "./content/system-design/reading-notes/hld/write-ahead-log.md",
+          "slug": "write-ahead-log",
+          "description": "Log before apply, fsync policy, recovery time"
+        },
+        {
+          "title": "Checksums",
+          "path": "./content/system-design/reading-notes/hld/checksums.md",
+          "slug": "checksums",
+          "description": "Detecting corruption, end-to-end checks, scrubbing, Merkle trees"
+        },
+        {
+          "title": "Failure Detection",
+          "path": "./content/system-design/reading-notes/hld/failure-detection.md",
+          "slug": "failure-detection",
+          "description": "Timeouts, false positives, matching the timeout to the cost of the action"
+        },
+        {
+          "title": "Heartbeat",
+          "path": "./content/system-design/reading-notes/hld/heartbeat.md",
+          "slug": "heartbeat",
+          "description": "Interval, missed count, detection timeout"
+        },
+        {
+          "title": "Leader Election",
+          "path": "./content/system-design/reading-notes/hld/leader-election.md",
+          "slug": "leader-election",
+          "description": "Election through a coordination service, failover gap, zombie leader"
+        },
+        {
+          "title": "Distributed Locking",
+          "path": "./content/system-design/reading-notes/hld/distributed-locking.md",
+          "slug": "distributed-locking",
+          "description": "Lock stores, TTL sizing, the safety problem"
+        },
+        {
+          "title": "Quorum",
+          "path": "./content/system-design/reading-notes/hld/quorum.md",
+          "slug": "quorum",
+          "description": "R + W > N, failures tolerated, why overlap is not linearizability"
+        },
+        {
+          "title": "Consensus",
+          "path": "./content/system-design/reading-notes/hld/consensus.md",
+          "slug": "consensus",
+          "description": "Raft and Paxos (stub)"
+        },
+        {
+          "title": "Fencing Tokens",
+          "path": "./content/system-design/reading-notes/hld/fencing-tokens.md",
+          "slug": "fencing-tokens",
+          "description": "Rejecting writes from a replaced leader or lock holder"
+        },
+        {
+          "title": "Leases",
+          "path": "./content/system-design/reading-notes/hld/leases.md",
+          "slug": "leases",
+          "description": "Authority that expires unless renewed"
+        },
+        {
+          "title": "Split Brain",
+          "path": "./content/system-design/reading-notes/hld/split-brain.md",
+          "slug": "split-brain",
+          "description": "Two leaders, how it happens and the defenses"
+        },
+        {
+          "title": "Timeouts",
+          "path": "./content/system-design/reading-notes/hld/timeouts.md",
+          "slug": "timeouts",
+          "description": "Why timeouts shrink inward, links to detection timeouts"
+        },
+        {
+          "title": "Retries",
+          "path": "./content/system-design/reading-notes/hld/retries.md",
+          "slug": "retries",
+          "description": "Retry amplification, retry budget, backoff with jitter"
+        },
+        {
+          "title": "Circuit Breaker",
+          "path": "./content/system-design/reading-notes/hld/circuit-breaker.md",
+          "slug": "circuit-breaker",
+          "description": "When to stop calling a failing dependency (stub)"
+        },
+        {
+          "title": "Fail Open vs Fail Closed",
+          "path": "./content/system-design/reading-notes/hld/fail-open-vs-closed.md",
+          "slug": "fail-open-vs-closed",
+          "description": "What to do with requests when a dependency is down"
+        },
+        {
+          "title": "Backpressure",
+          "path": "./content/system-design/reading-notes/hld/backpressure.md",
+          "slug": "backpressure",
+          "description": "Bounded buffers, load shedding, waiting time"
+        },
+        {
+          "title": "Idempotency",
+          "path": "./content/system-design/reading-notes/hld/idempotency.md",
+          "slug": "idempotency",
+          "description": "Idempotency keys, how long to keep them, the effect and record gap"
+        },
+        {
+          "title": "Delivery Guarantees",
+          "path": "./content/system-design/reading-notes/hld/delivery-guarantees.md",
+          "slug": "delivery-guarantees",
+          "description": "At most once, at least once, exactly once"
+        },
+        {
+          "title": "Proxies",
+          "path": "./content/system-design/reading-notes/hld/proxies.md",
+          "slug": "proxies",
+          "description": "Forward and reverse proxies, what terminating a connection changes"
+        },
+        {
+          "title": "API Gateway",
+          "path": "./content/system-design/reading-notes/hld/api-gateway.md",
+          "slug": "api-gateway",
+          "description": "Cross-cutting concerns, the cost of being on every request's path"
+        },
+        {
+          "title": "Real Time Updates Strategies",
+          "path": "./content/system-design/reading-notes/hld/real-time-updates-strategies.md",
+          "slug": "real-time-updates-strategies",
+          "description": "Polling, SSE, WebSockets, the reconnect storm"
+        },
+        {
+          "title": "Anycast",
+          "path": "./content/system-design/reading-notes/hld/anycast.md",
+          "slug": "anycast",
+          "description": "One address announced from many locations"
+        },
+        {
+          "title": "Caching Strategies",
+          "path": "./content/system-design/reading-notes/hld/caching-strategies.md",
+          "slug": "caching-strategies",
+          "description": "Cache-aside, read-through, write-through, write-back, write-around"
+        },
+        {
+          "title": "Cache Stampede",
+          "path": "./content/system-design/reading-notes/hld/cache-stampede.md",
+          "slug": "cache-stampede",
+          "description": "An expired hot key and the standard fixes"
+        },
+        {
+          "title": "Bloom Filters",
+          "path": "./content/system-design/reading-notes/hld/bloom-filters.md",
+          "slug": "bloom-filters",
+          "description": "Certainly absent or probably present, bits per key, the overfilled filter"
         }
       ]
     },

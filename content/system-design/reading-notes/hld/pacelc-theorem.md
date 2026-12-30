@@ -1,10 +1,28 @@
 # PACELC Theorem
 
+> What a system gives up during a partition, and what it gives up the rest of the time.
+
+## Table of Contents
+
+- [What is it](#what-is-it)
+- [4-letter Classification](#4-letter-classification)
+    - [PA/EL](#pael)
+    - [PA/EC](#paec)
+    - [PC/EL](#pcel)
+    - [PC/EC](#pcec)
+- [Where it is used](#where-it-is-used)
+    - [PA/EL systems](#pael-systems)
+    - [PA/EC systems](#paec-systems)
+    - [PC/EC systems](#pcec-systems)
+- [Sources](#sources)
+
 ## What is it
 
-- introduced by Daniel Abadi in 2010 as an extension to CAP. 
+- introduced by Daniel Abadi in 2010 as an extension to CAP.
+- CAP only describes behavior during a partition.
+- Most real systems trade some **Consistency** for **lower latency** even when there is **no partition**.
 - The name itself encodes the full framework:
-    - if there is a **Partition (P)**, choose between **Availability (A)** and **Consistency (C**) — just like [CAP](./cap-theorem.md) says.
+    - if there is a **Partition (P)**, choose between **Availability (A)** and **Consistency (C)** — just like [CAP](./cap-theorem.md) says.
     - **Else (E)** (normal operations), choose between **Latency (L)** and **Consistency (C)**.
 
 ## 4-letter Classification
@@ -29,10 +47,9 @@
 ### PC/EC
 
 - Chooses consistency in both cases. 
-- Maximum correctness, but pay in latency and availability.
+- Maximum correctness, but pays in latency and availability.
 
-## Real-world Systems
-
+## Where it is used
 
 ### PA/EL systems
 

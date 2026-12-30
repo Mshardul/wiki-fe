@@ -1,8 +1,24 @@
 # Scalability
 
+> How a system keeps its performance as data and traffic grow.
 
+## Table of Contents
 
-## Understanding Scalability
+- [What is it](#what-is-it)
+- [Scalability Techniques](#scalability-techniques)
+    - [Load Balancing](#load-balancing)
+    - [Caching](#caching)
+    - [Sharding](#sharding)
+    - [Microservice Architecture](#microservice-architecture)
+- [Scalability Principles](#scalability-principles)
+    - [Embrace Modularity](#embrace-modularity)
+    - [Optimize for Latency](#optimize-for-latency)
+    - [Plan for Capacity](#plan-for-capacity)
+    - [Strive for Resilience](#strive-for-resilience)
+    - [Prioritize Simplicity](#prioritize-simplicity)
+- [Sources](#sources)
+
+## What is it
 
 - refers to the ability of a system to handle an increasing workload (both in terms of data volume and user request) without compromising its performance.
 - 2 main types
@@ -35,12 +51,8 @@
 
 ### Microservice Architecture
 
-- Monolithic Architectures can be difficult to scale.
-    - They tend to become increasingly complex and unwieldy over time.
-- Microservice Architecture involves breaking system down into smaller, independent deployable services.
-- greater flexibility and [Scalability](./scalability.md)
-    - each service can be developed, deployed, and scaled independently.
-- promotes better fault isolation.
+- Splitting a system into independently deployed services lets each one scale on its own.
+- more on [Monolith v/s Microservices](./monolith-vs-microservices.md)
 
 ## Scalability Principles
 
@@ -75,9 +87,9 @@
 
 - Complexity can hinder [Scalability](./scalability.md)
     - making it challenging to maintain, debug, extend system over time.
-- aim to 
-    - minimize dependencies between components, 
-    - reduce code complexity, 
+- aim to
+    - minimize dependencies between components,
+    - reduce code complexity,
     - adhere to well-established design patterns and best practices.
 
 ---

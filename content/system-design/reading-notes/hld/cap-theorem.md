@@ -2,6 +2,20 @@
 
 > In a distributed system, when a network partition happens, you can keep either consistency or availability, not both.
 
+## Table of Contents
+
+- [CAP Theorem](#cap-theorem)
+  - [Table of Contents](#table-of-contents)
+  - [What is it](#what-is-it)
+    - [The Terms](#the-terms)
+    - [Example](#example)
+    - [The misconception about "pick 2"](#the-misconception-about-pick-2)
+  - [When to use it](#when-to-use-it)
+  - [PACELC](#pacelc)
+  - [When to make the Choice](#when-to-make-the-choice)
+  - [Trade-offs](#trade-offs)
+  - [Sources](#sources)
+
 ## What is it
 
 - formalized by Eric Brewer in 2000, and later proven by Gilbert and Lynch in 2002.
@@ -47,7 +61,7 @@
     - Users get correctness, but might get errors during network issues.
 - Systems that pick availability under partition are called **AP systems**. 
     - keep serving requests even when nodes are out of sync, accepting that different clients might see different values temporarily. 
-    - Users get uptime, but mights get stale reads.
+    - Users get uptime, but might get stale reads.
 
 ## When to use it
 
@@ -61,11 +75,7 @@
 
 ## PACELC
 
-- CAP only describes behavior during a partition.
-- PACELC extends it
-    - if there is a **Partition**, choose between **Availability** and **Consistency**;
-    - **Else** (normal operation), choose between **Latency** and **Consistency**
-- Most real systems trade some **Consistency** for **lower latency** even when there is **no partition**.
+- PACELC extends CAP to normal operation, where the choice is between latency and consistency.
 - more on [PACELC](./pacelc-theorem.md)
 
 ## When to make the Choice
@@ -80,6 +90,7 @@
 - So the useful sentence is not "we use a CP database". It is "this operation refuses during a partition, and that one answers with stale data, for these reasons".
 
 ## Trade-offs
+
 | Situation | CP | AP |
 | --- | --- | --- |
 | During a partition | Some requests fail or wait | Every working node answers, some answers are stale |

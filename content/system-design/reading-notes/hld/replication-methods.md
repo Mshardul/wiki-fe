@@ -1,5 +1,17 @@
 # Replication Methods
 
+> When a write counts as complete, relative to copying it to the replicas.
+
+## Table of Contents
+
+- [Synchronous Replication](#synchronous-replication)
+- [Asynchronous Replication](#asynchronous-replication)
+- [Semi-synchronous Replication](#semi-synchronous-replication)
+- [Choosing between them](#choosing-between-them)
+    - [Quick Comparison](#quick-comparison)
+    - [Factors to Consider](#factors-to-consider)
+- [Sources](#sources)
+
 ## Synchronous Replication
 
 > Changes made to the primary are replicated to the replicas before the write is considered complete.

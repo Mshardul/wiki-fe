@@ -1,5 +1,11 @@
 # System Design Heuristic
 
+> A quick map from a problem to the usual fix.
+
+## Table of Contents
+
+- [Sources](#sources)
+
 | Problem | Fix |
 | --- | --- |
 | Latency + Global | CDN |

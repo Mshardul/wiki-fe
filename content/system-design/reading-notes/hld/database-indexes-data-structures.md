@@ -1,45 +1,35 @@
 # Database Indexes Data Structures
 
+> The structures an index can be built on, and which queries each one speeds up.
+
+## Table of Contents
+
+- [B-Tree Indexes](#b-tree-indexes)
+- [Hash Indexes](#hash-indexes)
+    - [How it works](#how-it-works)
+    - [Trade-offs](#trade-offs)
+    - [When to use it](#when-to-use-it)
+- [Bitmap Indexes](#bitmap-indexes)
+    - [How it works](#how-it-works-1)
+    - [Trade-offs](#trade-offs-1)
+    - [When to use it](#when-to-use-it-1)
+- [R-Tree Indexes](#r-tree-indexes)
+    - [How it works](#how-it-works-2)
+    - [Trade-offs](#trade-offs-2)
+    - [When to use it](#when-to-use-it-2)
+- [Other index types](#other-index-types)
+    - [Inverted](#inverted)
+    - [GIN (Generalized Inverted Index)](#gin-generalized-inverted-index)
+    - [GiST (Generalized Search Tree)](#gist-generalized-search-tree)
+    - [Covering indexes](#covering-indexes)
+    - [Partial indexes](#partial-indexes)
+    - [Unique indexes](#unique-indexes)
+- [Sources](#sources)
+
 ## B-Tree Indexes
 
-- are the default in virtually every relational database — PostgreSQL, MySQL, SQL Server, Oracle. 
-- When users type `CREATE INDEX` without specifying a type, they get a B-Tree. 
-- When a database's query planner picks an index without user specifying one, it's almost always a B-Tree.
-
-### How it works
-
-- A B-Tree is a self-balancing, multi-way tree.
-    - technically, most production databases use a B+ Tree variant
-- Each node holds many keys in sorted order, with pointers to child nodes. 
-- The tree stays balanced — meaning all leaf nodes sit at the same depth — which guarantees predictable O(log N) lookup time.
-
-### Trade-offs
-
-#### Pros
-
-- the tree stays wide and shallow. 
-    - A node can hold hundreds of keys, so even a table with 100 million rows might have a B-Tree only 3–4 levels deep.
-    - Each level corresponds to one disk read.
-    - Finding any row takes ~4 disk reads, regardless of table size.
-- Versatile: Handles 
-    - exact-match queries (`WHERE id = 42`),
-    - range queries (`WHERE created_at BETWEEN '2026-01-01' AND '2026-02-01'`), 
-    - prefix matches (`WHERE name LIKE 'Al%'`), and 
-    - `ORDER BY` clauses.
-- Efficient at scale.
-    - O(log N) lookup remains fast even for billion-row tables.
-- High-cardinality friendly. 
-    - Works equally well on columns with many distinct values (like user IDs or timestamps).
-- Self-balancing.
-    - Inserts and deletes don't degrade performance
-
-#### Cons
-
-- Write amplification.
-    - Every insert, update, or delete has to update the index.
-    - If a table has 10 indexes, every row modification does 10 extra writes.
-- Storage overhead. 
-    - An index on a column costs roughly as much disk space as the column itself, plus pointers.
+- The default in relational databases: a balanced tree that handles equality, ranges, prefixes and sorting.
+- See [B-Tree](./b-tree.md).
 
 ## Hash Indexes
 
@@ -192,6 +182,11 @@ Banned:   | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | ... |
 
 ## Other index types
 
+### Inverted
+
+- Good for: Full-text search
+- Maps terms to the documents that contain them
+
 ### GIN (Generalized Inverted Index)
 
 - Designed for composite values like arrays, JSON documents, and full-text search.
@@ -204,13 +199,10 @@ Banned:   | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | ... |
 - R-Tree is actually implemented via GiST in PostgreSQL.
 - Also used for full-text search, geometric data, and network address (inet) indexing.
 
-### Covering indexes (also called "index-only scans")
+### Covering indexes
 
-- A regular index that happens to include all columns a query needs. 
-- The database can answer the query entirely from the index without fetching the actual row. 
-- Example: 
-    - index `(user_id, created_at, status)` and 
-    - run `SELECT status FROM orders WHERE user_id = 42 ORDER BY created_at`
+- An index that holds every column a query needs, so the table is never read.
+- See [Covering indexes](./composite-indexes.md#covering-indexes-also-called-index-only-scans).
 
 ### Partial indexes
 

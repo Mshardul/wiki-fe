@@ -1,5 +1,17 @@
 # Trade-Offs Decision Guide
 
+> The common either-or choices, and what decides each one.
+
+## Table of Contents
+
+- [Three Core Arguments](#three-core-arguments)
+- [Consistency: Strong v/s Eventual](#consistency-strong-vs-eventual)
+- [Requests: Synchronous v/s Asynchronous](#requests-synchronous-vs-asynchronous)
+- [Fan-out: Push v/s Pull](#fan-out-push-vs-pull)
+- [Monolith v/s Microservices](#monolith-vs-microservices)
+- [Replication: Synchronous v/s Asynchronous](#replication-synchronous-vs-asynchronous)
+- [Sources](#sources)
+
 ## Three Core Arguments
 
 - nearly every trade-off below is one of 3 arguments
@@ -17,9 +29,10 @@
 
 - **Strong Consistency:** Every read sees the latest write
     - use for money, inventory, and anything where a wrong answer is worse than a slow one
-- **Eventual Consistency:** Replicas converge over time, a read maybe briefly stale
+- **Eventual Consistency:** Replicas converge over time, a read may be briefly stale
     - use for feeds, counts, and profiles
 - Pick the weakest the product tolerates, since weaker is faster and more available.
+- more on [Consistency Models](./consistency-models.md)
 
 ## Requests: Synchronous v/s Asynchronous
 
@@ -27,7 +40,8 @@
     - simpler, but couples the response time to the slowest step
 - **Asynchronous:** caller returns immediately, work happens later (eg. via a "Queue")
     - use for slow or spiky work (email, encoding, notifications)
-- Keep request path sync only for what the user reads right now, push everything else async.-
+- Keep request path sync only for what the user reads right now, push everything else async.
+- more on [Message Queue](./message-queue.md)
 
 ## Fan-out: Push v/s Pull
 
@@ -40,12 +54,8 @@
 
 ## Monolith v/s Microservices
 
-- Monolith: one deployable unit
-    - simpler to build, test, and operate
-    - right default early on
-- Microservices: independent services that scale and deploy separately
-    - cost is real operational complexity (networking, observability, data consistency)
-    - start with Monolith and split out services when team size and scale justify it.
+- Start with a monolith, and split out services when team size and scale justify it.
+- more on [Monolith v/s Microservices](./monolith-vs-microservices.md)
 
 ## Replication: Synchronous v/s Asynchronous
 
@@ -53,6 +63,7 @@
     - no data loss on failover, but higher write latency
 - Asynchronous Replication: Write returns immediately, and replicates in the background.
     - fast, but a crash can lose the last few writes.
+- more on [Replication Methods](./replication-methods.md)
 
 ---
 

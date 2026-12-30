@@ -1,6 +1,0 @@
-# Partitioning Methods
-
-
----
-
-## Sources

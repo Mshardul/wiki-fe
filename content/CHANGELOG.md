@@ -9,6 +9,39 @@ All notable changes to wiki articles. Filter by filename to track updates to a s
 - `filename.md` - what changed (new article / new section: "Section Name" / expanded: "Section Name" / new stub: "Topic")
 ```
 
+## 2026-12-30
+- `system-design/reading-notes/hld/failure-detection.md`, `leader-election.md`, `distributed-locking.md`, `quorum.md`, `heartbeat.md` - new articles: failure and coordination reading notes, one idea per note
+- `system-design/reading-notes/hld/fencing-tokens.md`, `leases.md`, `split-brain.md` - new articles: split out of the notes above and `replication.md`
+- `system-design/reading-notes/hld/consensus.md` - new stub: "Consensus"
+- `system-design/reading-notes/hld/backpressure.md`, `idempotency.md` - new articles: request reliability reading notes
+- `system-design/reading-notes/hld/timeouts.md`, `retries.md`, `delivery-guarantees.md`, `fail-open-vs-closed.md` - new articles: split out of the proxy, queue, idempotency, gateway and rate limiter notes
+- `system-design/reading-notes/hld/circuit-breaker.md` - new stub: "Circuit Breaker"
+- `system-design/reading-notes/hld/message-queue.md`, `rate-limiter.md`, `rate-limiting-algorithms.md` - reshaped, window counter examples moved into the algorithms note
+
+- `system-design/reading-notes/hld/proxies.md`, `api-gateway.md`, `real-time-updates-strategies.md` - new articles: traffic and edge reading notes
+- `system-design/reading-notes/hld/anycast.md` - new article: split out of the load balancer types and CDN notes
+- `system-design/reading-notes/hld/reverse-proxy.md` - expanded: "What is it", "Relationship to other building blocks"
+- `system-design/reading-notes/hld/load-balancing*.md`, `content-delivery-network.md`, `cdn-network-topologies.md` - reshaped, repeated sections merged
+
+- `system-design/reading-notes/hld/caching-strategies.md`, `cache-stampede.md` - new articles: split out of the caching note
+- `system-design/reading-notes/hld/bloom-filters.md` - new article: Bloom filter reading note
+- `system-design/reading-notes/hld/caching.md`, `cache-eviction.md`, `cache-invalidation.md`, `content-delivery-network.md` - reshaped, each caching idea moved to one note; fixed the database load at a 90% hit rate
+
+- `system-design/reading-notes/hld/shard-key.md`, `resharding.md` - new articles: split out of the sharding notes
+- `system-design/reading-notes/hld/database-sharding.md`, `partitioning-methods.md` - removed: merged into the sharding notes, and empty
+- `system-design/reading-notes/hld/partitioning.md`, `sharding.md`, `sharding-strategies.md`, `consistent-hashing.md` - reshaped; fixed the cascade diagram
+
+- `system-design/reading-notes/hld/replication-lag.md` - new article: split out of the replication and consistency models notes
+- `system-design/reading-notes/hld/replication.md`, `replication-methods.md`, `replication-models.md`, `consistency-models.md`, `cap-theorem.md`, `pacelc-theorem.md` - reshaped, each idea in one note
+
+- `system-design/reading-notes/hld/composite-indexes.md`, `lsm-tree.md` - new articles: composite indexes split out of the indexing notes; LSM tree stub
+- `system-design/reading-notes/hld/b-tree.md` - filled from the indexing notes
+- `system-design/reading-notes/hld/database-indexing.md`, `database-indexes-data-structures.md`, `write-ahead-log.md`, `checksums.md` - reshaped, each idea in one note
+
+- `system-design/reading-notes/hld/monolith-vs-microservices.md` - new article: split out of the trade-offs and scalability notes
+- `system-design/reading-notes/hld/sources.md` - removed: empty
+- `system-design/reading-notes/hld/` basics notes (study plan, interview framework, estimation, requirements, trade-offs, heuristic, latency, scalability) - reshaped
+
 ## 2026-12-19
 - `system-design/reading-notes/hld/*.md` - new articles: HLD reading notes from external study plan (moved from private, 37 files, 6 stubs)
 - `system-design/index.md` - new section: "Reading Notes: HLD"
