@@ -55,7 +55,7 @@ Offline caching is Serwist (`app/sw.ts`) — precache hashes update on build; no
 
 Next.js App Router, TypeScript, static export to `out/` on GitHub Pages (`/wiki-fe/`).
 
-- **Build-time content:** `lib/content/` (unified/remark/rehype + Shiki) renders markdown → HTML; `pnpm content:build` also emits committed `content/{search-index,backlinks,broken-links}.json`.
+- **Build-time content:** `lib/content/` (unified/remark/rehype + Shiki) renders markdown → HTML; `pnpm content:build` also emits the search, backlinks and broken-links indexes into git-ignored `lib/content/generated/` and `public/data/`.
 - **Routes:** real paths under `app/` — home, `[vertical]`, article `[...slug]`, dashboard, changelog, admin, offline.
 - **Islands:** interactive behaviour is client components under `components/` (search, auth, highlights, Mermaid, …). Markup comes from the pipeline; islands never re-parse markdown.
 - **Persistence:** `lib/storage/` → localStorage (+ optional sync via `wiki-be` through `lib/api.ts`).

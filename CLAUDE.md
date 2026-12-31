@@ -52,7 +52,7 @@ After any coding task:
 After any content task:
 
 4. **Content changelog**: update `content/CHANGELOG.md` under today's date (skip typo-only changes).
-5. **Generated JSON**: `pnpm build` or `pnpm content:build` regenerates `content/{search-index,backlinks,broken-links}.json`. Commit them with the content change; CI diffs them.
+5. **Build check**: `pnpm content:build` fails on a link to a missing file. Generated indexes are git-ignored; nothing to commit.
 6. `content/bridges.json` is hand-authored and validated inside `buildContent()`.
 
 ## Non-negotiables

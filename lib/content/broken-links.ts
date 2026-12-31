@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { extractLinks } from "./links";
 import type { SearchIndex } from "./search-index";
 
-// Semantically equivalent to scripts/build_broken_links.py output (equivalence-tested); title is the source article's, as the Python does.
+// title is the source article's, not the target's.
 export type BrokenLinks = Record<string, { title: string; target: string }[]>;
 
 function articleTitleMap(index: SearchIndex): Map<string, string> {

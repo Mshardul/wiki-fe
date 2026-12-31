@@ -1,7 +1,6 @@
 import { readFileSync } from "node:fs";
 import { verticalRegistry } from "./verticals";
 
-// Output shape and parsing rules must stay in step with scripts/build_search_index.py (equivalence-tested).
 const SKIP_HEADINGS = ["how to use", "contributing"];
 const ROW_RE = /^\|\s*\[([^\]]+)\]\(([^)]+\.md)\)\s*\|\s*([^|]+?)\s*\|/;
 

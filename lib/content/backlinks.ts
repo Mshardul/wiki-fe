@@ -5,7 +5,6 @@ import { buildSearchIndex, type SearchIndex } from "./search-index";
 import type { BacklinkRef, RelatedRef } from "./types";
 import { verticalRegistry } from "./verticals";
 
-// Semantically equivalent to scripts/build_backlinks.py output (equivalence-tested).
 export type Backlinks = Record<string, { title: string; path: string }[]>;
 
 function articleTitleMap(index: SearchIndex): Map<string, string> {
