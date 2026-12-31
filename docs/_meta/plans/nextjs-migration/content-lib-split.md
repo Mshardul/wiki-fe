@@ -1,7 +1,7 @@
 ---
 role: plan
 created: 2026-09-06
-last_updated: 2026-11-15
+last_updated: 2027-01-01
 status: open
 ---
 
@@ -9,7 +9,7 @@ status: open
 
 **Status:** proposed, post-cutover. Not part of the Next.js migration's five sub-specs — a follow-on refactor with zero user-facing change.
 
-**Raised:** 2026-09-06, during `app-skeleton.md` Phase 7 (build benchmark). The benchmark surfaced that the corpus render runs twice per full build; investigating the fix showed the real issue is an architectural one in `lib/content`, too large to land inside a benchmark phase and too entangled with signed-off code to land alongside the cutover.
+**Raised:** 2026-09-06, during the Next.js migration's build benchmark. The benchmark surfaced that the corpus render runs twice per full build; investigating the fix showed the real issue is an architectural one in `lib/content`, too large to land inside a benchmark phase and too entangled with signed-off code to land alongside the cutover.
 
 ---
 
@@ -17,7 +17,7 @@ status: open
 
 `lib/content` today is **a library that renders markdown on import**. Calling `getArticle(vertical, slug)` fires a full `unified` pipeline (remark → rehype → Shiki → KaTeX → the custom plugins). Consequences:
 
-1. **Double render per build.** `content:build` renders the whole corpus to produce `manifest.json` / `search-index.json` / `backlinks.json` / `previews.json` / `complexity-tables.json`. Then `next build`'s route rendering calls `getArticle()` for all ~170 pages, which renders the whole corpus *again* — there is no on-disk cache of rendered HTML. Measured cost of the duplicate: ~25 s of a ~66 s full build (`build-benchmark.md`).
+1. **Double render per build.** `content:build` renders the whole corpus to produce `manifest.json` / `search-index.json` / `backlinks.json` / `previews.json` / `complexity-tables.json`. Then `next build`'s route rendering calls `getArticle()` for all ~170 pages, which renders the whole corpus *again* — there is no on-disk cache of rendered HTML. Measured cost of the duplicate: ~25 s of a ~66 s full build.
 
 2. **The accessor and the renderer are the same function.** `getArticle` is called in two unrelated contexts:
    - *inside* `buildContent()` (via `manifest.ts` `buildManifest`, `build.ts`, `complexity-tables.ts`) — the render pass, which must render;
@@ -73,10 +73,10 @@ Rejected: a "fall back to `renderMarkdown()` when the artifact is missing" branc
 
 ## Why post-cutover, not now
 
-- It is a restructure of signed-off `content-foundation.md` work — the whole `lib/content` internal boundary redrawn, every existing test migrated. Not localized.
-- The migration does not need it. 66 s builds are ~7× under the CI ceiling (`build-benchmark.md`); cutover works on the current shape.
+- It is a restructure of signed-off content pipeline work — the whole `lib/content` internal boundary redrawn, every existing test migrated. Not localized.
+- The migration does not need it. 66 s builds are ~7× under the CI ceiling; cutover works on the current shape.
 - Cutover is the risky, sequenced part. Landing a `lib/content` restructure in the same window doubles the blast radius. After cutover the app is stable, this lands in isolation, tests prove it, nothing else is moving.
-- Same bucket as the other `post-cutover.md` Part B hardening (retire Python generators, CI final form) — a refactor with zero user-facing change, done once the live site is stable.
+- Same bucket as the other post-cutover hardening (retire Python generators, CI final form) — a refactor with zero user-facing change, done once the live site is stable.
 
 ---
 

@@ -5,7 +5,7 @@ const sw = readFileSync("app/sw.ts", "utf8");
 const layout = readFileSync("app/layout.tsx", "utf8");
 const config = readFileSync("serwist.config.js", "utf8");
 
-describe("service worker precache scope (spec §8: small shell, not the whole site)", () => {
+describe("service worker precache scope (small shell, not the whole site)", () => {
   it("precaches only the injected __SW_MANIFEST, never hard-coded article paths", () => {
     expect(sw).toContain("precacheEntries: self.__SW_MANIFEST");
     expect(sw).not.toMatch(/precacheEntries:\s*\[/);

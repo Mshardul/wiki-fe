@@ -53,7 +53,7 @@ export function extractLinks(fromPath: string, markdown: string): RawLink[] {
   });
 }
 
-// missing-target is a hard failure; missing-anchor is collected for the caller to log (link-anchor-discrepancies.md), not fail on.
+// missing-target is a hard failure; missing-anchor is collected for the caller to log, not fail on.
 export function validateLinks(
   articlePaths: string[],
   headingIdsByPath: Map<string, Set<string>>,

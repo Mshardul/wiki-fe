@@ -6,7 +6,7 @@ Real-path routing against the Next static export.
 - an unknown URL serves the Next 404 page with a link home
 - static 404.html exists and carries noindex
 
-Dropped from the vanilla suite (hash-router internals with no Next equivalent, spec §10):
+Dropped from the vanilla suite (hash-router internals with no Next equivalent):
 route dedup on popstate+hashchange, history.state stale-filePath reuse, the SPA's
 `404.html?title=` "did you mean" search rescue, `js/state.js` registry import.
 """
@@ -87,7 +87,7 @@ def test_unknown_url_serves_not_found_page(page, base_url):
 
 
 def test_static_404_html_has_noindex(page, base_url):
-    """The generated 404.html carries robots noindex (spec §12)."""
+    """The generated 404.html carries robots noindex."""
     page.goto(f"{base_url}/404.html", wait_until="domcontentloaded")
     robots = page.locator("meta[name='robots']").first.get_attribute("content")
     assert robots is not None and "noindex" in robots

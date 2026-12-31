@@ -172,8 +172,6 @@ Cross-cutting decision/comparison sheets - table-only, no code. Each answers one
 | [Bit Manipulation Tricks](./cheatsheets/bit-manipulation-tricks.md)                         | Isolate lowest set bit, XOR swap, popcount, subset enumeration - one lookup.                                      |
 | [Number Theory Reference](./cheatsheets/number-theory-reference.md)                         | GCD/LCM, modular arithmetic, modular inverse, sieve - formulas in one glance.                                      |
 
-Rollout tracking + known gaps: `docs/_meta/plans/dsa-cheatsheets-rollout.md`.
-
 ---
 
 ## Deferred / Not yet filed

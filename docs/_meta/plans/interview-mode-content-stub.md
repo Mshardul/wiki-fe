@@ -1,7 +1,7 @@
 ---
 role: plan
 created: 2026-09-01
-last_updated: 2026-11-15
+last_updated: 2027-01-01
 status: draft
 ---
 
@@ -9,7 +9,7 @@ status: draft
 
 **Status:** Stub. The Next.js migration shipped 2026-10-02, so this is unblocked; it still needs a full spec before any work.
 **Date:** 2026-08-31
-**Relationship to other work:** Depends on `nextjs-migration-design.md` shipping first (needs the component model, real routing, and build-time content pipeline). Not part of the migration pass.
+**Relationship to other work:** Depended on the [Next.js migration](../decisions/nextjs-static-export.md), now shipped (needs the component model, real routing, and build-time content pipeline). Not part of the migration pass.
 
 ---
 

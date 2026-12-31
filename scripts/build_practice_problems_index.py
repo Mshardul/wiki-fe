@@ -3,8 +3,7 @@
 every Practice Problems entry (and its Duplicate problems citations) across all
 DSA articles, read directly from the content .md files.
 
-Unlike the hand-maintained docs/_meta/plans/dsa-worked-problems-dedup*-inventory.md
-files, this is fully derived: it does not track distinct-technique judgment calls
+This is fully derived: it does not track distinct-technique judgment calls
 or authoring notes, only what each article's `## Practice problems` section
 actually contains right now. Re-run after any Practice Problems edit; safe to
 run any time, always overwrites the same file.

@@ -1,7 +1,7 @@
 ---
 role: audit-prompt
 created: 2026-08-16
-last_updated: 2026-11-15
+last_updated: 2027-01-01
 status: active
 ---
 
@@ -13,7 +13,7 @@ Paste this as the prompt to the **orchestrating** Claude Code session in `wiki-f
 
 ## What this audits
 
-Every article in **one chosen category** (folder) of either the DSA or System Design vertical, scored against the writer/rater rubric for that vertical - the same process that produced `docs/_meta/audit-reports/dsa-data-structures-content-audit - 20260803.md` (read that file first as the reference output; this prompt exists to reproduce that process repeatably, for any category, on demand).
+Every article in **one chosen category** (folder) of either the DSA or System Design vertical, scored against the writer/rater rubric for that vertical - repeatable for any category, on demand.
 
 This is a **rating run, not a fix run** - read-only, no content edits, no writer invoked. Output is a report + content-backlog candidates; turning candidates into rows happens via `.prompts/fe-audit-reports-to-content-backlog.md` (once that exists) or manually.
 
@@ -21,7 +21,7 @@ This is a **rating run, not a fix run** - read-only, no content edits, no writer
 
 - `docs/_meta/ai-instructions/dsa-writer.md` / `sd-writer.md` (matching vertical) - what every param requires.
 - `docs/_meta/ai-instructions/dsa-rater.md` / `sd-rater.md` (matching vertical) - how those params get scored, the gate, the report format.
-- `docs/_meta/audit-reports/dsa-data-structures-content-audit - 20260803.md` - reference output shape (executive summary → scoreboard → SHIP list → systemic findings → content-backlog candidates → portfolio signals → per-article appendix).
+- Report shape, in order: executive summary, scoreboard, SHIP list, systemic findings, content-backlog candidates, portfolio signals, per-article appendix.
 
 ## Orchestrator steps
 

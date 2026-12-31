@@ -73,7 +73,7 @@ def test_no_health_ping_against_local_backend(page, base_url):
     assert hits == [], "expected no /health ping when the backend is local"
 
 
-# parallax tests removed — home hero parallax is a dropped feature (spec §9).
+# parallax tests removed — home hero parallax is a dropped feature.
 
 
 # ── PWA manifest ────────────────────────────────────────────────

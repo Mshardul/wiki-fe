@@ -11,8 +11,7 @@ const ctx: RenderContext = {
 
 // The corpus authors write formulas as inline code spans (`p → (1 − e^(−10k))^k`),
 // NOT as LaTeX. A grep for `$$` / `\frac` / `\sum` / `\sqrt` across content/**/*.md
-// returns nothing. So the "custom $$ extension renders differently" risk (spec §12)
-// is effectively empty. These cases confirm the KaTeX chain still works for the
+// returns nothing. So the "custom $$ extension renders differently" risk// is effectively empty. These cases confirm the KaTeX chain still works for the
 // handful of LaTeX-shaped expressions that could plausibly appear.
 const EXPRESSIONS = [
   "$O(n \\log n)$",

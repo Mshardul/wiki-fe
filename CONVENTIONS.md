@@ -103,7 +103,7 @@ Every runtime client island lives under `components/`, one folder per feature. S
 Principles, page anatomy, architecture, rules and the roadmap live in **[docs/_meta/visualizer/README.md](./docs/_meta/visualizer/README.md)** — read it before any visualizer work. Non-negotiables:
 
 - **Module-driven.** A visualizer is a `VisualizerModule` (fields + defaults + `run → frames`) under `lib/visualizer/<name>/`. Nothing under `components/visualizer/` or `lib/visualizer/core/` knows about a specific visualizer — new wording or knobs go into the module contract.
-- **Shape follows structure.** Draw each concept in the shape of its real data structure (stack, queue, ranking, histogram, ring, lanes…); reuse a generic shape before adding one. Revision cards reuse a generic shape or the flow diagram, so nothing in `components/visualizer/` names a specific visualizer.
+- **Shape follows structure.** Draw each concept in the shape of its real data structure (stack, queue, ranking, histogram, ring, lanes…); choose the shape that teaches best: extend an existing one when it fits, otherwise add one. Revision cards reuse a generic shape or the flow diagram, so nothing in `components/visualizer/` names a specific visualizer.
 - **Two layers, never mixed.** *Generic* = a shape component in `components/visualizer/shapes/` plus its model in `lib/visualizer/core/shapes.ts`; it describes a structure only (stack, queue, ring, lanes, timeline) and any visualizer may use it. *Specific* = everything under `lib/visualizer/<name>/`; an adapter there (e.g. `caching/lanes.ts`) turns that visualizer's state into a generic model and owns every domain word, rule and line of copy. Generic code never imports from `<name>/`; a new visualizer calls existing shapes with its own values.
 - **Mechanism presentation shapes** (`mvcc`, `wal`, `btree`, `http-pipeline`, `dns-caching`, `k8s-hub`, …): add a discriminated `kind` in `lib/visualizer/core/shapes.ts`, a matching component under `components/visualizer/shapes/`, and dispatch in `Shape.tsx`. The module adapter owns domain copy and legend swatches. Still forbidden: domain words in the shared frame, hooks, compare visualizers, and inventing a new generic structural shape when an existing one fits.
 - **Generic models use structural vocabulary only.** Field names, props, class names, labels and comments say entry/exit, removed, level, span, active, never a visualizer's domain words (evicted, victim, cache, hit, token, …). Domain wording reaches a shape as data from the adapter. A domain-flavoured name on a generic model is a rename, not a reason to add a new shape.
@@ -154,8 +154,7 @@ Principles, page anatomy, architecture, rules and the roadmap live in **[docs/_m
 - **Cache-through model (with auth):** localStorage is the instant read path and UI source of truth; the API is the durable source. Sync hooks inject *inside* the relevant `lib/storage/` save function so existing callers are unchanged. Writes go through a persisted outbox (`lib/storage/outbox.ts`, drained by `lib/storage/sync.ts`) and are replayed in order, so a failed or offline write is retried instead of dropped; a pull only runs once the outbox is empty.
 - **Scroll position stays local-only** - ephemeral, device-specific, never synced.
 
-For the full model and the *why*, see the decisions docs:
-[auth-integration.md](./docs/_meta/auth-integration.md) (caching, session state) and [auth.md](./docs/_meta/auth.md) (data model). This file states the *practice*; those docs hold the *contract values*.
+For the full model and the *why*, see [auth.md](./docs/_meta/auth.md). This file states the *practice*; that doc holds the *contract values*.
 
 ---
 
@@ -298,6 +297,37 @@ For the full model and the *why*, see the decisions docs:
 - Never put content-backlog IDs (`DSA-xxx` / `SD-xxx`) in app code/CSS either; they belong only in content-backlog docs and related content commits/changelog notes when useful.
 - When reviewing, treat each section of this file as a checklist. If a repeated violation isn't covered by an existing rule, add the rule here.
 - **Enforcement tooling:** ESLint + Biome in pre-commit and CI. Semantic rules (module boundaries, island rule, no ticket IDs) remain on author + reviewer until custom lint rules are added.
+
+---
+
+## Doc and test lifecycle
+
+### What stays
+- Useful to the project as a whole, and true today.
+- One home per fact; no duplicates.
+- Feature docs stay; fix them when stale.
+- A test stays if it catches a real break in behaviour.
+
+### Handover chain
+findings or design plan → implementation plan → tickets → implementation
+
+Delete a file only when **all** hold:
+- The next step covers everything in it (compared, not assumed from its status).
+- The work finished more than 30 days ago.
+- Lasting knowledge has moved to its home (below).
+- The user approved that file by name.
+
+### Where lasting knowledge goes
+| Knowledge | Home |
+|---|---|
+| Coding or testing standard | `CONVENTIONS.md` |
+| Architecture decision and its reason | `docs/_meta/decisions/` |
+| How a feature works, and why | that feature's doc under `docs/_meta/` |
+| How agents should work | `CLAUDE.md` or `docs/_meta/ai-instructions/` |
+
+### Docs people read
+- Short and to the point.
+- Headings, lists and tables; no bulky paragraphs.
 
 ---
 

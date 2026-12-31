@@ -1,4 +1,4 @@
-# Dropped: index collapse-all/expand-all (dead per test_index_ux.py's sweep — no producing control), link-graph g/G hotkey + list/graph view toggle (dropped per migration spec §9, confirmed via grep — no link-graph-modal/index-graph string in app/ or components/), mobile bottom-sheet switcher (.wiki-switcher-dialog/-drag-handle/-hint are orphaned CSS, WikiSwitcher.tsx never renders those elements). Arrow-key next/prev-within-section already covered by test_index_ux.py, not duplicated here.
+# Dropped: index collapse-all/expand-all (dead per test_index_ux.py's sweep — no producing control), link-graph g/G hotkey + list/graph view toggle (dropped in the migration, confirmed via grep — no link-graph-modal/index-graph string in app/ or components/), mobile bottom-sheet switcher (.wiki-switcher-dialog/-drag-handle/-hint are orphaned CSS, WikiSwitcher.tsx never renders those elements). Arrow-key next/prev-within-section already covered by test_index_ux.py, not duplicated here.
 
 import pytest
 

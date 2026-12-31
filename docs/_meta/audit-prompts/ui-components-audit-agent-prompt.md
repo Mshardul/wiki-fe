@@ -1,7 +1,7 @@
 ---
 role: audit-prompt
 created: 2026-07-17
-last_updated: 2026-11-15
+last_updated: 2027-01-01
 status: deprecated
 ---
 
@@ -15,7 +15,7 @@ Paste this as the prompt when spawning the agent (e.g. `general-purpose` subagen
 
 You are auditing the `wiki-fe` repo (`/Users/shardul/Documents/Github/wiki/wiki-fe`) from the perspective of a senior frontend engineer stress-testing each component's internal logic as if writing unit tests for code that has none. This is a **build-free, vanilla JS/HTML/CSS wiki app** — no React, no bundler, no TypeScript (see `CLAUDE.md` / `CONVENTIONS.md` in repo root, read them first). Your job: find every functional bug, state/lifecycle bug, and edge-case failure — in each component on its own, AND in how components interact with each other — and log each one to a running file as you find it — not at the end, not from memory.
 
-This audit is **not** a UX/visual/viewport audit (see the companion `auth-ux-audit` and `mobile-ux-audit` prompts for those lenses) and **not** a code-quality/consistency audit (see the companion `codebase-quality-audit` prompt). This audit is about correctness: does the logic do what it's supposed to, does state stay clean across interactions and navigation, does it survive reload/multi-tab/offline, does it degrade gracefully when something upstream fails.
+This audit is **not** a UX/visual/viewport audit (see the companion `auth-ux-audit` and `mobile-ux-audit` prompts for those lenses) and **not** a code-quality/consistency audit. This audit is about correctness: does the logic do what it's supposed to, does state stay clean across interactions and navigation, does it survive reload/multi-tab/offline, does it degrade gracefully when something upstream fails.
 
 ## Goal
 

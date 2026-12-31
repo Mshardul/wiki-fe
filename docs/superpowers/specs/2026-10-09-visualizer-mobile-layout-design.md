@@ -1,13 +1,13 @@
 ---
 role: spec
 created: 2026-10-10
-last_updated: 2026-11-15
+last_updated: 2027-01-01
 status: draft
 ---
 
 # Visualizer mobile layout: design
 
-Date: 2026-10-09. Status: awaiting review. Builds on `2026-10-09-visualizer-variants-and-revision-design.md`, whose "Out of scope" line for touch drag and the mobile layout this spec replaces.
+Date: 2026-10-09. Status: awaiting review. Builds on the Variants and Revision view described in `docs/_meta/visualizer/README.md`, and adds the touch drag and mobile layout it lacks.
 
 ## Goal
 
@@ -131,7 +131,6 @@ The floor values are tokens in `tokens.css`. Shape components own their scrollin
 ## Docs to update when built
 
 - `docs/_meta/visualizer/README.md`: remove the mobile layout roadmap item, describe the compact layout and sheets in page anatomy, and update the Revision text.
-- `docs/superpowers/specs/2026-10-09-visualizer-variants-and-revision-design.md`: replace the "Out of scope" line about touch drag and the mobile layout, and the card width and column rules.
 - `CONVENTIONS.md`: the Visualizer and CSS notes, including the `pointer: coarse` rule.
 - `CLAUDE.md`: the file map rows for the new components.
 

@@ -72,7 +72,7 @@ Articles are markdown under a vertical's content root, listed in that vertical's
 
 | Vertical      | Instructions                                                                                                                                        |
 | ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| System Design | `_base.md` (read first) + a type file: `components.md` · `algorithms.md` · `hld.md` · `devops-tools.md` · `devops-cheatsheets.md` (self-contained). |
+| System Design | `sd-writer.md` (read first; covers cheatsheets) + a type file: `sd-writer-component.md` · `sd-writer-algorithm.md` · `sd-writer-hld.md` · `sd-writer-devops.md`; `sd-rater.md` scores a draft. |
 | DSA           | `dsa-writer.md` (the rules - source of truth) + `dsa-rater.md` (scores a draft + ship/no-ship gate).                                                |
 
 Format conventions shared by both verticals:
@@ -118,7 +118,6 @@ Files that don't update themselves - review/update these on a recurring basis, n
 | `docs/_meta/audit-prompts/auth-ux-audit-agent-prompt.md`                              | Auth flow/UI changes meaningfully - keep journey checklist matching real steps                    |
 | `docs/_meta/audit-prompts/mobile-ux-audit-agent-prompt.md`                            | New page/component added, or viewport/breakpoint strategy changes                                 |
 | `docs/_meta/audit-prompts/ui-components-audit-agent-prompt.md`                        | New island/component added/removed - update component roster; known interaction points list needs manual review as new components are added |
-| `docs/_meta/audit-prompts/codebase-quality-audit-agent-prompt.md`                     | Retired 2026-10-02 - do not run (covered by CONVENTIONS size signal + the structure audit)         |
 | `docs/_meta/audit-prompts/security-audit-agent-prompt.md`                             | New innerHTML/localStorage/postMessage/SW-cache code path added, or Semgrep rule packs change        |
 | `CLAUDE.md` FILE MAP                                                                   | New route, `components/` feature folder or `lib/` module added/removed - update the FILE MAP tables |
 

@@ -1,7 +1,7 @@
 ---
 role: reference
 created: 2026-10-07
-last_updated: 2026-11-16
+last_updated: 2027-01-01
 status: active
 ---
 
@@ -9,7 +9,7 @@ status: active
 
 The **Visualizer** section of the wiki: interactive, animated explanations of DSA and system-design concepts. This file is the durable reference — purpose, principles, shared page anatomy, architecture and rules. Read it before building or changing any visualizer.
 
-Design spec for the shared frame and the first visualizer: [`../../superpowers/specs/2026-10-07-cache-visualizer-design.md`](../../superpowers/specs/2026-10-07-cache-visualizer-design.md).
+Reasons behind per-visualizer choices: [`decisions.md`](./decisions.md).
 
 ---
 
@@ -25,14 +25,14 @@ A growing set of visualizers across DSA and HLD. Every visualizer page is built 
 
 ## Variants and Revision
 
-A module declares `variants: { key }` (the chips field whose options are its variants, in default order, by increasing difficulty) and optionally `revision` cards. Single shows one variant: switching variant keeps the current step and play state (unless the module sets `restartOnSwitch`, which restarts from step 1), and Previous/Next buttons next to the chips plus Shift+←/→ flip through the variants in chip order. The `[Single|Revision]` header toggle appears when the module has revision cards. Revision is a grid of looping concept cards, one per variant, independent of the inputs and the trace: both side panels and the playback bar are hidden, the legend and loop toggle sit in the footer, cards can be reordered (drag the grip or use the keyboard; saved locally per visualizer, never in the URL), and each card's "i" button opens a popup with the definition, how it differs, and an Open in Single button. Spec: `docs/superpowers/specs/2026-10-09-visualizer-variants-and-revision-design.md`. Side-by-side Compare mode was considered and dropped: Revision (one looping card per variant) covers the "see them differ" need without a multi-variant clock, so do not reintroduce it.
+A module declares `variants: { key }` (the chips field whose options are its variants, in default order, by increasing difficulty) and optionally `revision` cards. Single shows one variant: switching variant keeps the current step and play state (unless the module sets `restartOnSwitch`, which restarts from step 1), and Previous/Next buttons next to the chips plus Shift+←/→ flip through the variants in chip order. The `[Single|Revision]` header toggle appears when the module has revision cards. Revision is a grid of looping concept cards, one per variant, independent of the inputs and the trace: both side panels and the playback bar are hidden, the legend and loop toggle sit in the footer, cards can be reordered (drag the grip or use the keyboard; saved locally per visualizer, never in the URL), and each card's "i" button opens a popup with the definition, how it differs, and an Open in Single button. Side-by-side Compare mode was considered and dropped: Revision (one looping card per variant) covers the "see them differ" need without a multi-variant clock, so do not reintroduce it.
 
 ## Roadmap (not built yet)
 
 - **Mobile layout** for Single and Revision (until then the page only guarantees no breakage at 320px).
 - **OPT and ARC** eviction — shapes not designed yet (OPT: next-use countdown; ARC: composite of 2 stacks + 2 ghost stacks + moving divider).
 - **"▶ Visualize" links** from articles into visualizers.
-- **DSA visualizers** — prior thinking in [`../../superpowers/specs/2026-09-22-algo-visualizer-design.md`](../../superpowers/specs/2026-09-22-algo-visualizer-design.md) (superseded, never built).
+- **Tree and DP-grid visualizers.**
 
 Remove an item when it ships.
 
@@ -102,7 +102,7 @@ Shapes that colour by owner (Bins, Circle, Runs, Table rows) take a hue index 0 
 ```
 
 - **Left panel — configure.** Only choice chips and inputs, in groups: *what to show* → *inputs* → *seed*. No playback controls. A field can also be an action button that replaces the values and jumps playback to a step (Add node), and a chip group can be disabled with a hint. Collapses to an icon rail.
-- **Stage.** One block, the shape fills it. A large metric in a corner, one-line caption at the bottom. The figure fills the stage and scales with it: new shapes (Array, Heap and later ones) scale uniformly (aspect ratio kept) from their natural width and height to the stage size, capped at a token maximum, so the figure grows when the side panels are collapsed and shrinks when they are open; the shipped shapes keep their current sizing until moved. Counters and readouts go to frame `vars` (Step tab) and the corner metric, the colour legend is dropped (the shared colour language below is the key). Shared colour language: green done or smaller, amber waiting or larger-or-equal, indigo current or pivot, white ring being compared, grey untouched. Spec: `docs/superpowers/specs/2026-11-14-backlog-visualizers-design.md`.
+- **Stage.** One block, the shape fills it. A large metric in a corner, one-line caption at the bottom. The figure fills the stage and scales with it: new shapes (Array, Heap and later ones) scale uniformly (aspect ratio kept) from their natural width and height to the stage size, capped at a token maximum, so the figure grows when the side panels are collapsed and shrinks when they are open; the shipped shapes keep their current sizing until moved. Counters and readouts go to frame `vars` (Step tab) and the corner metric, the colour legend is dropped (the shared colour language below is the key). Shared colour language: green done or smaller, amber waiting or larger-or-equal, indigo current or pivot, white ring being compared, grey untouched.
 - **Footer row 1 — playback.** Counter left, controls centred; right group: Rotate (icon-only, axis shapes only), Repeat (icon-only, cycles off → once → forever; per-viewer, not in the URL), speed.
 - **Footer row 2 — timeline strip.** One cell per step, coloured by outcome once played (good, bad, or neutral for steps that are neither), accent for the current one; click to jump. The current cell is always centred. Longer runs scroll with faded edges; follow mode keeps the current step centred, pauses on manual scroll and resumes after ~2 s idle.
 - **Right panel — inside the step.** Fixed top: name, shape chip, one-line rule. Tabs: **Step** (loop body + variables now/before), **Log** (every step so far, click to jump), **About** (cost, wins, loses, seen in), **Try** (guided experiments). Static tabs must not re-render per tick. Collapses to an icon rail; starts collapsed below 1200px.
@@ -175,9 +175,9 @@ interface VizFrame {
 
 ### Building mechanism ("Inside X") visualizers
 
-No standalone HTML draft is written or required. The `.html` files under `content/Visualizer/` are a record of early plans only; they are not part of the content build and not part of any workflow.
+No standalone HTML draft is written or required.
 
-Flow: pick a topic from `content/Visualizer/visualizer-topic-backlog-v2.md` (happy path plus 2-3 scenarios) → throwaway browser mockups with the owner to settle the look → spec and plan → build the module directly in TypeScript, with scenario data as JSON or TS under `lib/visualizer/<name>/` (no HTML source, no extract script). **Canonical runtime data is the data under `lib/visualizer/`.**
+Flow: pick a topic from `docs/_meta/visualizer/topic-backlog.md` (happy path plus 2-3 scenarios) → throwaway browser mockups with the owner to settle the look → spec and plan → build the module directly in TypeScript, with scenario data as JSON or TS under `lib/visualizer/<name>/` (no HTML source, no extract script). **Canonical runtime data is the data under `lib/visualizer/`.**
 
 Mechanism step copy may use small HTML fragments in scenario data; render those only through `lib/visualizer/mechanism/trusted-scenario-html.tsx` (checked-in scenario data, not user input).
 

@@ -34,7 +34,7 @@ jobs:
       matrix:
         shard:
           # File-based, hand-balanced (~105-110 live tests each), each its own job so -n 2 never oversubscribes the 2 vCPU/7GB runner - see docs/_meta/plans/e2e-ci-resource-hardening.md Decision #1.
-          # Part A feature files (dashboard/admin/changelog/notes/complexity) live; section_map deleted (spec §9 drop).
+          # Part A feature files (dashboard/admin/changelog/notes/complexity) live; section_map is dropped.
           - name: shard-1
             files: >-
               tests/e2e/test_settings.py tests/e2e/test_search.py tests/e2e/test_home.py

@@ -1,242 +1,130 @@
 ---
 role: decision
 created: 2026-06-18
-last_updated: 2026-11-15
+last_updated: 2027-01-01
 status: accepted
 ---
 
-# Auth & Personal Layer - Decisions
+# Auth & personal layer
 
-The **what & why** of adding login + per-user personal features to the wiki: product model, roadmap, tech choices, data model, and the contracts (password policy, session/cookie shape, error codes, security guards) that the implementation must match.
-
-For **how** auth wires into the existing frontend SPA, see [auth-integration.md](./auth-integration.md). Status of the overall effort lives there too.
-
-Status: **design locked.** Source of truth for these decisions until superseded.
-
----
+What the signed-in features are, how the app syncs, and why.
 
 ## Product model
 
-- **Public wiki, optional account.** Anonymous users keep full read + offline experience unchanged.
-- Login unlocks a **personal layer only** (notes, highlights, synced bookmarks). Never gates reading.
-- Users **never edit articles.** Articles stay authored by us, in git. Users only add private overlay data.
-- No social features in scope. Revisit after v3.
+- **Public wiki, optional account.** Reading and offline use never need a login.
+- Login adds a **personal layer only**: synced bookmarks, recents and completions.
+- Users **never edit articles**; articles are authored in git.
+- No social features. Revisit after v3.
 
----
+## Roadmap
 
-## Feature roadmap
+| Version | Features |
+| --- | --- |
+| v0 (shipped) | Register, verify email, log in, reset password; sync bookmarks, recents, completions |
+| v1 | Highlights (text-anchored, multi-colour) |
+| v2 | Sticky notes and inline comments; profile |
+| v3 | Margin notes, collections, tags, standalone notes, flashcards |
 
-| Version | Features                                                                                                                        |
-| ------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| **v0**  | Auth (register → verify email → login → session) · sync existing local features: bookmarks, recents, read-tracking              |
-| **v1**  | Highlights (text-anchored, multi-color)                                                                                         |
-| **v2**  | Sticky notes / inline comments (anchored) · Profile                                                                             |
-| **v3**  | Margin notes · Collections/folders · Tags · Standalone notes · Spaced repetition/flashcards (loose backlog, split when reached) |
-| post-v3 | Social - discuss later                                                                                                          |
+- Sync came first because it proves auth, database and per-user data with no text-anchoring risk.
+- Text-anchoring is the hardest open problem: an anchor must survive article edits in git.
 
-- Sync pulled into v0 deliberately: it's the test that auth + DB + per-user data works, with **zero text-anchoring risk**.
-- Highlights start clean in v1 because **text-anchoring is the hardest problem** in the whole roadmap (anchor must survive article edits in git).
+## Where data lives
 
----
+| Data | Lives in | Why |
+| --- | --- | --- |
+| Articles | git | Already version-controlled |
+| Users, sessions, personal data | database | Private, per user, changes at runtime |
 
-## Core architecture split
+- Rejected: mirroring article content into the database (two sources of truth, a sync job, no gain).
+- An article is identified by `(wiki_id, path)`, not a foreign key. A renamed file orphans its rows; the app skips paths it can't resolve.
+- Scroll position stays on the device.
 
-Two stores, each the right tool - **no content in the DB.**
+## Stack and constraints
 
-| Data                               | Lives in     | Why                                                            |
-| ---------------------------------- | ------------ | -------------------------------------------------------------- |
-| Wiki articles (`.md`)              | **Git repo** | Already version-controlled; app reads directly; git IS the VCS |
-| Users, sessions, notes, highlights | **DB**       | Dynamic, private, per-user; git is wrong tool for runtime data |
+- Frontend: `wiki-fe` on GitHub Pages.
+- Backend: `wiki-be` (Python, FastAPI, SQLAlchemy, Alembic) on Render.
+- Database: SQLite, a single portable file. Postgres only if concurrency demands it.
+- Email: Resend.
+- Constraints behind these: own the data, portable, no recurring cost, no vendor lock-in.
 
-- Rejected: "DB mirrors content from GitHub." Adds a sync job, two sources of truth, sync bugs - buys nothing (app already reads `.md` from repo for free).
-- Article identity in the DB = `(wiki_id, path)`, **not a foreign key** - articles aren't in the DB. See DB schema below for column detail.
+## Session
 
----
+- Server-side sessions with an opaque token, not JWT, so logout revokes at once.
+- The token is returned by login and reset-password, stored in `localStorage` and sent as `Authorization: Bearer`.
+- 30-day sliding lifetime; the database stores only its sha256.
+- **Why not cookies:** frontend and backend are on different domains, and Safari's tracking prevention dropped the cross-site cookie, so users looked logged out right after login. With a bearer token, CSRF protection is not needed.
+- Identity is held in memory only; `GET /auth/me` runs on page load when a token exists.
+- A 401 clears the token and announces that the session expired; login and the `/auth/me` check handle their own 401.
+- Login and logout propagate to other open tabs.
 
-## Tech stack
+## How sync works
 
-| Layer      | Choice                                            | Why                                                                                                                                                                                |
-| ---------- | ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Frontend   | Existing vanilla-JS SPA → `wiki-fe`               | No rewrite; keep no-build, offline-first strengths                                                                                                                                 |
-| Backend    | **Python + FastAPI** → `wiki-be`                  | Known language; async; Pydantic validation; latency comes from network/payload, not language                                                                                       |
-| Database   | **SQLite**                                        | Tiny low-concurrency data; a single file = own it, portable, $0, no lock-in; faster than networked DB (no hop). Postgres later only if high concurrency - swap = connection string |
-| ORM        | **SQLAlchemy 2.0** + Pydantic schemas + Alembic   | Max maturity + huge community; forces DB-shape vs API-shape separation → can't leak `password_hash`; Alembic for migrations                                                        |
-| Auth       | Email + password, own backend, sessions in SQLite | Full data ownership, no third party, no lock-in. OAuth optional later                                                                                                              |
-| Email      | **Resend**                                        | Best DX, 3000/mo free (≫ our need); swapping provider = change one client, not lock-in                                                                                             |
-| FE hosting | GitHub Pages / Netlify                            | Static, free forever at our scale                                                                                                                                                  |
-| BE hosting | **Fly.io**                                        | $0 usage allowance, **no forced sleep** (vs Render cold-start), SQLite on persistent volume = a real file we own, encrypted at rest                                                |
+Code: `lib/storage/sync.ts`, `lib/storage/outbox.ts`, `lib/api.ts`.
 
-- **Hard constraints driving all of the above:** own the data · portable · no recurring cost · no vendor lock-in.
-- Fly's free allowance is a usage credit, not a named tier → **set spend limit/alert** to guarantee $0.
+- The server is the durable copy; `localStorage` is the instant read path.
+- Signed out: writes stay local, with no API calls.
+- Signed in: each write goes to a persisted **outbox**, then replays in order.
+    - Network errors, timeouts, 429 and 5xx retry with backoff.
+    - 401 stops the replay; other 4xx drop the entry.
+    - A newer change replaces older queued changes to the same item.
+    - Each change carries the time the user acted, so late replays order correctly.
+- On load and login the server lists overwrite local ones, but only after the outbox is empty.
 
----
+## Login and logout
 
-## DB schema
+- With local data present, login asks **Keep** or **Discard**.
+    - Keep: `POST /sync/import` merges it with the account.
+    - Discard: the local copy is cleared and the server's copy is loaded.
+    - A failed import keeps the local copy and skips the pull.
+- Logout never blocks: it gives unsent writes 2 seconds, then clears the local copy of synced data.
 
-Star shape - all user data hangs off `users`.
+## API
 
-```
-users               (id, email[unique, lowercased], password_hash, email_verified, created_at)
-  │ 1───many
-  ├── sessions             (id, user_id, token_hash[unique], expires_at, created_at)   [v0]
-  ├── email_verifications  (id, user_id, token[unique], expires_at, used_at)           [v0]
-  ├── bookmarks            (id, user_id, wiki_id, path, created_at)                     [v0]
-  ├── recents              (id, user_id, wiki_id, path, visited_at)                     [v0]
-  ├── reads                (id, user_id, wiki_id, path, created_at)                     [v0]
-  └── highlights           (id, user_id, wiki_id, path, anchor, color, created_at)      [v1]
-```
+Base path `/api/v1`, JSON.
 
-**Article identity = `(wiki_id, path)`, two columns. Not a FK** - articles live in git, not the DB.
+| Area | Calls |
+| --- | --- |
+| Auth | `register`, `verify`, `login`, `logout`, `me`, `resend-verification`, `forgot-password`, `reset-password` (under `/auth`) |
+| Bookmarks | `GET`, `POST`, `DELETE /bookmarks`; `DELETE /bookmarks/all` |
+| Completions | `GET`, `POST`, `DELETE /completions` |
+| Recents | `GET`, `POST /recents`; `DELETE /recents/all` |
+| Import | `POST /sync/import` |
+| Admin | `GET /admin/users`; `PATCH` role or status |
 
-- `path` = the article's `.md` file path the app fetches (e.g. `content/dsa/data-structures/binary-tree.md`). The stable key.
-- `wiki_id` = vertical (`dsa`, `system-design`).
-- `slug` / `title` are **derived on the frontend** from `path` + the loaded index - not stored. Avoids stale duplicates. Known tradeoff: if a `.md` is renamed/moved, old rows orphan; FE skips paths it can't resolve.
-
-**Per-table notes:**
-
-- `sessions.token_hash` - store **sha256 of the token**, never raw. Cookie carries raw; DB holds hash. Leak-safe. Sliding 30-day `expires_at`, renewed on use.
-- `email_verifications` - random token in verify link, 24h expiry, `used_at` enforces one-time.
-- `reads` - presence of a row = article is read (boolean model, matches current app; no scroll position).
-- `recents` - BE trims to **6 newest** per user on write (`RECENTS_MAX = 6`, hardcoded constant, not configurable).
-- Unique constraint on `bookmarks`/`recents`/`reads`: `(user_id, wiki_id, path)`.
-
-v2+: `sticky_notes`, then `notes`, `collections`, `collection_items`, `tags`, `flashcards`. **Hard column deferred to v1:** `highlights.anchor` - the text-anchoring problem.
-
-Scroll position stays **local-only** (ephemeral, device-specific, capped at 50) - never synced.
-
----
-
-## Session model
-
-- **Server sessions** (opaque random token), **not JWT** - instant revoke/logout, simpler, per-request DB lookup is free on local SQLite. JWT is overkill at this scale.
-- **Bearer token.** Delivered as `session_token` in the login/reset-password JSON body; FE stores it in `localStorage` and sends it as `Authorization: Bearer <token>` on every request. Superseded the original `httpOnly + Secure + SameSite=None` cookie design (see below).
-- Lifetime: **30-day sliding** (renewed on activity). Token stored hashed (sha256) in `sessions` - unchanged by the cookie→bearer switch, only the delivery channel changed.
-- **CSRF double-submit cookie/header is gone.** It defended against the browser auto-attaching a cookie to a cross-site request; a bearer token in `localStorage` is never auto-attached, so that attack no longer applies.
-
-**Why bearer, not cookie (historical):** the original design used a cross-site cookie (`SameSite=None; Secure`, required because FE on GitHub Pages and BE on Render are different domains). In production this was confirmed blocked/evicted by Safari's "Prevent cross-site tracking" (ITP) - login would succeed server-side but the cookie never rode on subsequent requests, so the user appeared logged out immediately. Fixing this required either putting both apps under one registrable domain (ruled out - no custom domain owned, staying on GitHub Pages + Render) or dropping cookies for session auth. Chose the latter.
-
----
+- Adds are idempotent. The server keeps the 6 newest recents.
+- Verify and reset emails open the app at `/?mode=verify|reset&token=…`.
+- Every auth endpoint is rate-limited per IP, and repeated failed logins lock the account for a while.
+- Verification links expire in 24 hours, reset links in 1 hour.
+- Resending verification always returns a generic success, so it doesn't reveal which emails exist.
 
 ## Password policy
 
-**Mandatory - all 5 must pass:**
+All five, checked in both frontend and backend:
 
-- min **12** chars
-- ≥1 uppercase `A–Z`
-- ≥1 lowercase `a–z`
-- ≥1 digit `0–9`
-- ≥1 special char (a symbol: not a letter or number in any script, and not whitespace)
+- At least 12 characters
+- An uppercase letter
+- A lowercase letter
+- A digit
+- A symbol (not a letter, number or whitespace)
 
-Special-char hint set shown in UI (subset, keyboard-safe, no escaping headaches):
+## Email
 
-```
-! @ # $ % ^ & * ? - _
-```
+- Verification and password reset, sent in the background so registration never hangs; resend covers a failed send.
+- Without a custom domain, Resend test mode delivers only to the owner's address, so the account features are effectively single-user.
 
-- **Validated in BOTH FE and BE** (one rule, two implementations - keep in sync via this doc).
-- **FE:** live checklist of the 5 rules under the password input - each **red (✗) → green (✓)** the instant satisfied. Submit disabled until all green.
-- **BE:** re-validates regardless (never trust client) → 400 with the failed rule(s).
+## Security rules
 
----
+- CORS credentials stay off, and origins are never `*`.
+- No secrets in either repo (gitleaks in pre-commit and CI; only `.env.example` committed).
+- HTTPS only in production.
 
-## Auth + email-verify flow
+## Operations
 
-Base path `/api/v1`. All JSON.
+- The free Render service sleeps, so the app pings `/health` to keep it warm.
+- Backup: copy the SQLite file by hand; a scheduled dump or Litestream later.
+- Cost: $0 is the floor; set a billing limit on any host that can charge.
 
-1. **Register** `POST /auth/register {email, password}` → hash (bcrypt/argon2) → user `email_verified=0` → create verification token → send Resend email. `201`. Dup email → `409`.
-2. **Verify** `POST /auth/verify {token}` → validate (not expired, not used) → `email_verified=1`, set `used_at`. The email link opens the FE at `/?mode=verify&token=…`; the FE posts the token. Bad token → `400`.
-3. **Login** `POST /auth/login {email, password}` → check hash → reject if unverified (`403`) → create session. `200 {user:{id,email}, session_token}`. Bad creds → `401`.
-4. **Logout** `POST /auth/logout` → delete session row for the bearer token (missing/invalid token is a no-op, not an error - stays idempotent). `204`.
-5. **Me** `GET /auth/me` → `200 {user:{id,email,role,is_active}}` if valid bearer token, else `401`. FE calls on load (only if a token is stored) to know logged-in state.
-6. **Resend verification** `POST /auth/resend-verification {email}` → if account exists and unverified, issue fresh token + send email. `200` (generic, regardless). Safety net for failed async sends.
-7. **Reset password** `POST /auth/reset-password {token, password}` → consume reset token, set new password, create session (same as login). `200 {user:{id,email}, session_token}`. Bad/used token → `400`.
+## Open
 
-**Session middleware:** `Authorization: Bearer <token>` header → sha256 → lookup `sessions` → check expiry → load user → slide expiry → attach to request. Required on all sync routes.
-
-**Rate limiting:** shipped. In-app per-IP limiter on every auth endpoint (5–30 requests/min depending on the endpoint).
-
----
-
-## Sync endpoints
-
-All require session (`401` if absent). User comes from session, never request body. Per-item ops take JSON body `{wiki_id, path}` (DELETE too - symmetric, avoids URL-encoding the slashed `path`). Adds are **idempotent** (dup → `200`, no error).
-
-```
-# Bookmarks
-GET    /api/v1/bookmarks                       → 200 [{wiki_id, path, created_at}]
-POST   /api/v1/bookmarks      {wiki_id, path}  → 201/200 idempotent
-DELETE /api/v1/bookmarks      {wiki_id, path}  → 204
-DELETE /api/v1/bookmarks/all  {wiki_id?}       → 204  clear (scoped, or all if omitted)
-
-# Reads (presence = read)
-GET    /api/v1/reads                           → 200 [{wiki_id, path}]
-POST   /api/v1/reads          {wiki_id, path}  → 201/200 idempotent  (mark read)
-DELETE /api/v1/reads          {wiki_id, path}  → 204                 (mark unread)
-
-# Recents
-GET    /api/v1/recents                         → 200 [{wiki_id, path, visited_at}]  ≤6 newest-first
-POST   /api/v1/recents        {wiki_id, path}  → 201  upsert visited_at, BE trims to 6
-DELETE /api/v1/recents/all    {wiki_id?}       → 204  clear (scoped, or all)
-
-# Migration (anon localStorage → logged in)
-POST   /api/v1/sync/import    {bookmarks[], reads[], recents[]}  → 200 {merged counts}
-       merge/union with existing DB rows, dedup on (user_id, wiki_id, path), recents trimmed to 6
-```
-
-- Clear is a **separate `/all` route** (explicit), not an overloaded DELETE.
-- Migration **merges, not replaces** - user may have data from another device.
-
----
-
-## Email (Resend)
-
-**Provider:** Resend. API key in BE env `RESEND_API_KEY`.
-
-**v0 sender = `resend.dev` test mode** - no custom domain bought yet. Test mode **only delivers to your own verified Resend email**, so **v0 effectively ships single-user (you).** Opening to real users requires a verified custom domain (SPF/DKIM DNS) - a deploy-time step, NOT a v0 blocker for self-use.
-
-**Emails in v0 - one only:** verify-your-email.
-
-- Subject: `Verify your Wiki account`.
-- Body: minimal multipart (HTML + plain-text fallback for deliverability) - link to `{BACKEND}/api/v1/auth/verify?token=…`, "expires in 24h", "ignore if not you."
-- Inline HTML string (one email - no template engine; Jinja later if emails multiply).
-- Verify link opens the FE (`/?mode=verify&token=…`), which posts the token to the BE.
-
-**Send strategy - best-effort async:** register returns `201` immediately; email sends in background. If Resend is slow/down, registration never hangs or 500s. Failed send → user recovers via **resend-verification** (in the auth flow above), which is the safety net. Resend endpoint gates on `email_verified=0`; abuse rate-limiting deferred to v2 track.
-
-**Password reset:** shipped (forgot/reset endpoints + reset email; link opens the FE at `/?mode=reset&token=…`).
-
-**Integration shape:** thin `email.py` → `send_verification_email(to, token)`, calls Resend (SDK or `httpx`).
-
----
-
-## Security guards (enforced in CI + pre-commit)
-
-The BE URL is public; real protection = these invariants, gated automatically so they can't regress.
-
-**1. CORS credentials always off**
-
-- No cookie crosses the FE/BE boundary (bearer-token auth) - `allow_credentials` must always be `False`, which also makes wildcard-with-credentials structurally impossible.
-- BE unit test: assert `allow_credentials is False` and `allow_origins != ["*"]`.
-- BE integration test: send request with a forbidden `Origin` → assert it's NOT reflected in `Access-Control-Allow-Origin`.
-- CORS comes only from our FastAPI app → the integration test catches it regardless of source.
-
-**2. No secrets in either repo**
-
-- **gitleaks** - pre-commit hook (scans staged diff) **+** GitHub Action (push/PR, authoritative).
-- `.gitignore` `.env`; commit only `.env.example` with placeholders.
-- Two layers: local fast-fail + CI gate.
-
-**3. HTTPS-only (prod)**
-
-- BE: `HTTPSRedirectMiddleware`, **prod-gated** (`ENV=prod`) so local http dev still works.
-- Test: assert redirect middleware enabled in prod config.
-
-**Test homes:** new `wiki-be/tests/` (mirrors FE `tests/` layout); BE security tests in `wiki-be/tests/test_security.py` (counterpart to FE `tests/e2e/test_security.py`). Both repos run **pre-commit** tool (`.pre-commit-config.yaml`) - not identical (language/framework differ) but mirror each other's intent; add to FE too if absent.
-
----
-
-## Deferred (non-blocking decisions)
-
-- Highlight text-anchoring strategy (v1's hard problem).
-- Infra/deploy specifics (Fly volume, SQLite backup, spend limit, cross-origin verify) - see [infra-deploy.md](./infra-deploy.md).
-- Rate limiting and password reset - shipped, see the flows above.
+- Highlight text-anchoring strategy.
+- A custom domain would allow same-origin calls and email to real users.

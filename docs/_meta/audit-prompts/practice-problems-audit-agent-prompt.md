@@ -1,7 +1,7 @@
 ---
 role: audit-prompt
 created: 2026-07-31
-last_updated: 2026-11-15
+last_updated: 2027-01-01
 status: active
 ---
 
@@ -18,13 +18,12 @@ Every `## Practice problems` section across `content/dsa/{patterns,data-structur
 1. **Are the full worked-problem entries the right set?** Genuinely distinct from each other (not just renamed/reparametrized), genuinely on-topic for the article, and is there anything currently demoted to a duplicate-problems bullet that actually deserves to be its own full entry — or anything currently a full entry that doesn't deserve one?
 2. **For each entry that survives #1, are its `**Duplicate problems:**` citations actually duplicates?** Right count (2-8 is acceptable, 3-5 is the sweet spot — flag both too few and too many), and each citation's name/LC-number/description checks out.
 
-This is a **content-quality audit**, not a sync-check against `docs/_meta/plans/dsa-worked-problems-dedup*-inventory.md` — those hand-written files are themselves known to be stale (see `dsa-worked-problems-dedup.md`'s log of the 2026-07-31 manual sync pass) and are not ground truth. The generator script's output (`docs/_meta/practice-problems-index.md`) is used here only as a **worklist** — a checklist of what currently exists to walk through — never as an answer key to reconcile against. Judge content on its own merits against `dsa-writer.md`/`dsa-rater.md`'s actual rules, the same way a human would.
+This is a **content-quality audit**, not a sync check. The generator script's output (`docs/_meta/practice-problems-index.md`) is used here only as a **worklist** — a checklist of what currently exists to walk through — never as an answer key to reconcile against. Judge content on its own merits against `dsa-writer.md`/`dsa-rater.md`'s actual rules, the same way a human would.
 
 ## Required reading, before dispatching or auditing anything
 
 - `docs/_meta/ai-instructions/dsa-writer.md` — distinct-technique constraint (U6), duplicate-problems citation format, topic-fit expectations.
 - `docs/_meta/ai-instructions/dsa-rater.md` — how these sections get scored; use its bar for what "genuinely distinct" and "genuinely on-topic" mean.
-- `docs/_meta/plans/dsa-worked-problems-dedup.md` — background on why this section shape exists, and precedent rulings worth knowing before judging similar cases (e.g. combining-function swaps ruled non-distinct for `dijkstra.md`'s max-probability/max-elevation pair, but scalar-vs-matrix exponentiation ruled distinct for `modular-arithmetic.md`/`modular-exponentiation.md` — these are the kind of precedent a judgment call should be checked against, not reinvented from scratch each time).
 
 ## Orchestrator steps
 
@@ -77,7 +76,7 @@ Tell the user: total files audited, total findings by verdict-tag count, and the
 
 *(Orchestrator: paste everything below this line into each subagent's prompt, with the file list and chunk label filled in.)*
 
-You are auditing a slice of `wiki-fe`'s DSA Practice Problems sections for content quality — not syncing files, not fixing anything, just judging and reporting. Read `docs/_meta/ai-instructions/dsa-writer.md`, `docs/_meta/ai-instructions/dsa-rater.md`, and `docs/_meta/plans/dsa-worked-problems-dedup.md` first if you haven't already (the orchestrator should have told you whether this context carries over).
+You are auditing a slice of `wiki-fe`'s DSA Practice Problems sections for content quality — not syncing files, not fixing anything, just judging and reporting. Read `docs/_meta/ai-instructions/dsa-writer.md` and `docs/_meta/ai-instructions/dsa-rater.md` first if you haven't already (the orchestrator should have told you whether this context carries over).
 
 **Your assigned files (audit only these, in this order):**
 ```
@@ -93,7 +92,7 @@ For each file, read its full `## Practice problems` section (it is always the la
 
 For every full worked-problem entry in the file:
 
-1. **Is it genuinely distinct from every other full entry in the same file?** Same core invariant/mechanic under different surface framing does not count as distinct (e.g. Container With Most Water and Trapping Rain Water both reduce to "track running max, advance the shorter side" — not distinct). Check against the precedent rulings in `dsa-worked-problems-dedup.md` before making a fresh call on a shape that's already been ruled on elsewhere in the codebase.
+1. **Is it genuinely distinct from every other full entry in the same file?** Same core invariant/mechanic under different surface framing does not count as distinct (e.g. Container With Most Water and Trapping Rain Water both reduce to "track running max, advance the shorter side" — not distinct). Check against the precedent rulings in rule U24 of `dsa-writer.md` before making a fresh call on a shape that's already been ruled on elsewhere in the codebase.
 2. **Does it actually belong to this article's topic?** Does solving it genuinely exercise the data structure/pattern/algorithm this article is about, or could it be solved the same way with a completely different structure (a "topic-fit miss," the same failure mode the original DS audit found and fixed in `lru-cache.md`/`interval-tree.md`/`b-plus-tree.md`).
 3. **Is there a duplicate-problems citation anywhere in this file (or a problem you know of that isn't cited at all) that is actually distinct enough to deserve promotion to its own full entry** — provided promoting it doesn't collide with an existing entry per check #1?
 4. **Verify the entry's own facts**: title, LC number (if cited), problem statement, constraints, and worked examples are internally consistent and correct. Read the approach prose and code together — does the code actually implement the described approach, does the stated complexity match what the code does, are there off-by-one or logic errors. **The Solution code block must be real, complete, and runnable standalone** (per U6) — not a skeleton with method signatures and comments instead of bodies, and not a stub/driver that points back to the article's own Implementation section instead of showing the actual logic. A reader who only reads this one entry must be able to run the code and get the stated worked-example outputs. Flag any entry whose code doesn't meet this bar as a hard fact/correctness issue (not a NEEDS-DECISION) — it's gated by U6, not a judgment call.
@@ -164,8 +163,7 @@ If a file has zero issues across both passes, still include it with a one-line "
 # Practice Problems Audit (wiki-fe)
 
 Generated by practice-problems-audit. Content-quality review of every `## Practice problems`
-section against dsa-writer.md's distinct-technique constraint and topic-fit bar — not a sync
-check against the hand-written dsa-worked-problems-dedup*-inventory.md files.
+section against dsa-writer.md's distinct-technique constraint and topic-fit bar.
 
 Run against: docs/_meta/practice-problems-index.md generated <timestamp>, <N> files, <M> entries.
 

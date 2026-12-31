@@ -1,7 +1,7 @@
 ---
 role: plan
 created: 2026-10-02
-last_updated: 2026-11-15
+last_updated: 2027-01-01
 status: open
 ---
 
@@ -105,7 +105,7 @@ Audit first (Phase 1 Step 1): `article.ts`, `discovery.ts`, `links.ts`, `changel
 - [ ] **Step 2: Benchmark** — `pnpm build` twice; compare to Phase 0; record in this file (target ~40 s).
 - [ ] **Step 3: Dev workflow** — add `predev`; start `pnpm dev`, load an article and a vertical index.
 - [ ] **Step 4: Full gate** — `pnpm typecheck && pnpm lint && pnpm test:all && pnpm build`; full e2e (`.venv/bin/python3 -m pytest tests/e2e/ -q -n 2`), run twice.
-- [ ] **Step 5: Docs** — `CLAUDE.md` FILE MAP `lib/content/` rows (build/ vs read/), `CONVENTIONS.md` if it describes the content lib, tick Phase 8b in `post-cutover.md`, update `content-lib-split.md` status to done.
+- [ ] **Step 5: Docs** — `CLAUDE.md` FILE MAP `lib/content/` rows (build/ vs read/), `CONVENTIONS.md` if it describes the content lib, update `content-lib-split.md` status to done.
 
 ## Risks
 

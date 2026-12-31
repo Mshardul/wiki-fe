@@ -1,7 +1,7 @@
 ---
 role: plan
 created: 2026-11-13
-last_updated: 2026-11-15
+last_updated: 2027-01-01
 status: open
 ---
 
@@ -11,7 +11,7 @@ status: open
 
 **Frame:** scenario chips + stage + steps + About. Sliders / Try tab / vars strip only if Shardul explicitly approves.
 
-**Topic list:** `content/Visualizer/visualizer-topic-backlog-v2.md`
+**Topic list:** `docs/_meta/visualizer/topic-backlog.md`
 
 ---
 

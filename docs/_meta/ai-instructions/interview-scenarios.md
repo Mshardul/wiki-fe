@@ -1,27 +1,25 @@
 ---
 role: instructions
 created: 2026-07-20
-last_updated: 2026-11-15
+last_updated: 2027-01-01
 status: active
 ---
 
 # AI Instructions - Interview Scenario Bank Sub-Pages
 
-> **Read `ai-instructions/_base.md` first.** This file defines the format and generation rules for
-> `[parent-topic]-interview-scenarios.md` sub-pages, referenced from `components.md`, `algorithms.md`,
-> and `hld.md` as the "Interview Scenario Bank" deep-dive link.
+> This file defines the format and generation rules for
+> `[parent-topic]-interview-scenarios.md` sub-pages, referenced from component, algorithm
+> and HLD pages as the "Interview Scenario Bank" deep-dive link.
 
 ---
 
 ## WHEN THIS FILE APPLIES
 
-The parent article (component, algorithm, or HLD page) has an "Interview Scenario Bank" bullet in its index that has grown beyond a 2-3 sentence teaser and needs its own sub-page, per the stub-page rule in `components.md` / `algorithms.md` / `hld.md` → Scope Management. Use this file once that sub-page is being generated for real (not for writing the stub placeholder itself).
+The parent article (component, algorithm, or HLD page) has an "Interview Scenario Bank" bullet in its index that has grown beyond a 2-3 sentence teaser and needs its own sub-page, per the stub-page rule in `sd-writer.md`. Use this file once that sub-page is being generated for real (not for writing the stub placeholder itself).
 
 ---
 
 ## NEVER
-
-In addition to the shared NEVER rules in `_base.md`:
 
 - Repeat mechanics already covered in the parent article - link back instead of re-explaining
 - Invent named companies, real incidents, or real outage postmortems - keep scenarios generic
@@ -83,7 +81,7 @@ Pick a mix across these when populating the bank - don't generate every category
 
 ### Code / Diagrams
 
-Same rules as the parent article type (`components.md` / `algorithms.md` / `hld.md`) - short pseudocode or ASCII/mermaid only where spatial or logical structure needs it. No full implementations.
+Same rules as the parent article type (`sd-writer-component.md` / `sd-writer-algorithm.md` / `sd-writer-hld.md`) - short pseudocode or ASCII/mermaid only where spatial or logical structure needs it. No full implementations.
 
 ### Inline Links
 
