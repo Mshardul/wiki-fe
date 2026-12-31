@@ -9,9 +9,7 @@ export interface Op {
 }
 
 export type Cell =
-  | { state: "empty" }
-  | { state: "full"; key: number }
-  | { state: "marker"; key: number };
+  { state: "empty" } | { state: "full"; key: number } | { state: "marker"; key: number };
 
 export type OpenBadge =
   | "Start"
@@ -53,14 +51,7 @@ export interface OpenEvent {
 }
 
 export type ChainBadge =
-  | "Start"
-  | "Hash"
-  | "Walk"
-  | "Place"
-  | "Found"
-  | "Unlink"
-  | "Not found"
-  | "Done";
+  "Start" | "Hash" | "Walk" | "Place" | "Found" | "Unlink" | "Not found" | "Done";
 
 export interface ChainEvent {
   badge: ChainBadge;

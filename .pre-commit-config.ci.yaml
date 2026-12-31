@@ -4,13 +4,13 @@
 
 repos:
   - repo: https://github.com/gitleaks/gitleaks
-    rev: v8.30.0
+    rev: v8.30.1
     hooks:
       - id: gitleaks
         exclude: '^(\.venv/|\.pytest_cache/)'
 
   - repo: https://github.com/codespell-project/codespell
-    rev: v2.4.2
+    rev: v2.4.3
     hooks:
       - id: codespell
         exclude: '^(content/|\.venv/|\.pytest_cache/)'
@@ -20,13 +20,7 @@ repos:
         # allone = AllOne LeetCode data structure name
         args: ["--skip", "*.min.js,data,manifest.json,pnpm-lock.yaml", "--ignore-words-list", "pres,couldn,ths,atmost,allone"]
 
-  - repo: https://github.com/biomejs/pre-commit
-    rev: v0.6.1
-    hooks:
-      - id: biome-ci
-        additional_dependencies: ["@biomejs/biome@2.5.11"]
-
-  # typecheck/lint/test run in ci.yml's `frontend` job; the hooks runner has no Node.
+  # typecheck/lint (incl. `biome ci`)/test run in ci.yml's `frontend` job; the hooks runner has no Node.
 
   - repo: local
     hooks:
@@ -45,6 +39,7 @@ repos:
       - id: trailing-whitespace
         exclude: '^(content/|\.venv/|\.pytest_cache/)'
       - id: check-yaml
+        args: [--allow-multiple-documents] # pnpm-lock.yaml holds two
       - id: check-json
       - id: check-added-large-files
         args: ["--maxkb=500"]

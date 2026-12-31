@@ -1,0 +1,7 @@
+allowBuilds:
+  "@biomejs/biome": true
+  esbuild: true
+  unrs-resolver: false
+overrides:
+  # rehype-katex asks for an older KaTeX than the stylesheet the app loads
+  katex: ^0.19.4

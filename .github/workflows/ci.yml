@@ -15,14 +15,15 @@ jobs:
   hooks:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
-          python-version: "3.11"
+          python-version-file: .python-version
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - run: pip install -r requirements-dev.txt
       # Authoritative gate: check-only hooks (never auto-fix) against all files.
-      - uses: pre-commit/action@v3.0.1
-        with:
-          extra_args: --all-files --config .pre-commit-config.ci.yaml
+      - run: pre-commit run --all-files --config .pre-commit-config.ci.yaml
 
   tests-light:
     needs: [build]
@@ -53,18 +54,18 @@ jobs:
               tests/e2e/test_behavioral_fixes.py tests/e2e/test_toc_overhaul.py tests/e2e/test_read_toggle.py
               tests/e2e/test_content.py tests/e2e/test_changelog.py
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # conftest serves out/ and only falls back to `pnpm build` when it's missing; this job has no Node.
       - name: Download build artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: out
           path: out
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
-          python-version: "3.11"
+          python-version-file: .python-version
           cache: pip
           cache-dependency-path: requirements-dev.txt
 
@@ -79,7 +80,7 @@ jobs:
 
       - name: Upload failure artifacts (${{ matrix.shard.name }})
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: playwright-traces-${{ matrix.shard.name }}
           path: test-results/
@@ -88,11 +89,11 @@ jobs:
   frontend:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
-      - run: corepack enable
       - run: pnpm install --frozen-lockfile
       - run: pnpm typecheck
       - run: pnpm lint
@@ -102,18 +103,18 @@ jobs:
     needs: [frontend]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
-      - run: corepack enable
       - run: pnpm install --frozen-lockfile
       - name: Build static site for e2e, incl. canary pages (prebuild runs content:build)
         run: pnpm build:e2e
       - name: Committed content indexes match buildContent()
         run: git diff --exit-code content/search-index.json content/backlinks.json content/broken-links.json
       - name: Upload build artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: out
           path: out
@@ -131,31 +132,31 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
-      - run: corepack enable
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
       - name: Production build has no canary pages
         run: test ! -e out/e2e-canary
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: out
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
 
   dsa-sd-check:
     runs-on: ubuntu-latest
     steps:
       # depth 2 = current commit + its parent, enough to diff a push. PR base is fetched on-demand below.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 2
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
-          python-version: "3.11"
+          python-version-file: .python-version
       # Scoped to changed DSA/SD articles only - full-corpus checks belong to the rater's rating cache, not CI.
       - name: Find changed DSA/SD articles
         id: changed
@@ -194,11 +195,9 @@ jobs:
 
   semgrep:
     runs-on: ubuntu-latest
+    container:
+      image: semgrep/semgrep:1.190.0
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Semgrep scan
-        uses: semgrep/semgrep-action@v1
-        with:
-          config: >-
-            p/security-audit
-            p/javascript
+        run: semgrep scan --config p/security-audit --config p/javascript --error

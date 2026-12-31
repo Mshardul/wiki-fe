@@ -104,7 +104,7 @@ async function drain(): Promise<boolean> {
 
 async function drainExclusive(): Promise<boolean> {
   if (!("locks" in navigator)) return drain();
-  return (await navigator.locks.request(FLUSH_LOCK, drain)) as boolean;
+  return await navigator.locks.request(FLUSH_LOCK, drain);
 }
 
 // One flush at a time, across tabs where Web Locks exist. Resolves true only once nothing is left to send.

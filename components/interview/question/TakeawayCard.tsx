@@ -23,7 +23,7 @@ export function TakeawayCard({ question, title, pattern, prev, next }: TakeawayC
             viewBox="0 0 120 66"
             role="img"
             aria-label={pattern.name}
-            // Trusted, checked-in SVG.
+            // nosemgrep: typescript.react.security.audit.react-dangerouslysetinnerhtml.react-dangerouslysetinnerhtml -- trusted, checked-in SVG
             dangerouslySetInnerHTML={{ __html: THUMBS[pattern.id] }}
           />
         </div>

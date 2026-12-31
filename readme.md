@@ -31,7 +31,7 @@ Each vertical is one entry in `lib/content/verticals.ts` - that registry drives 
 ## Dev setup
 
 ```bash
-# Node 24.x + pnpm 10.34.5 (see package.json engines / packageManager)
+# Node 26.x + pnpm 12.31.0 (see package.json engines / packageManager)
 pnpm install          # app deps
 make install          # .venv + Playwright Chromium + pre-commit (e2e)
 ```

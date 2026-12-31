@@ -65,8 +65,7 @@ export interface VariantsSpec {
 }
 
 export type RevisionVisual =
-  | { kind: "shape"; model: ShapeModel }
-  | { kind: "flow"; flow: FlowModel };
+  { kind: "shape"; model: ShapeModel } | { kind: "flow"; flow: FlowModel };
 
 export interface RevisionCard {
   id: string;

@@ -35,6 +35,9 @@ export function MermaidDiagrams() {
         theme: "base",
         themeVariables: readThemeVariables(),
         securityLevel: "strict",
+        // Mermaid 13 changed these defaults; diagrams here were authored against the old ones
+        layout: "dagre",
+        flowchart: { curve: "basis", wrappingWidth: 200 },
       });
       for (const pre of blocks) {
         pre.removeAttribute("data-processed");

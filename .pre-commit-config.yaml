@@ -5,14 +5,14 @@
 repos:
   # ── Secrets ─────────────────────────────────────────────────────────────────
   - repo: https://github.com/gitleaks/gitleaks
-    rev: v8.30.0
+    rev: v8.30.1
     hooks:
       - id: gitleaks
         exclude: '^(\.venv/|\.pytest_cache/)'
 
   # ── Spelling (code, comments, project docs) ─────────────────────────────────
   - repo: https://github.com/codespell-project/codespell
-    rev: v2.4.2
+    rev: v2.4.3
     hooks:
       - id: codespell
         # Authored wiki content is excluded here; also skip generated/data.
@@ -23,12 +23,14 @@ repos:
         exclude: '^(content/|\.venv/|\.pytest_cache/)'
         args: ["--skip", "*.min.js,data,manifest.json,pnpm-lock.yaml", "--ignore-words-list", "pres,couldn,ths,atmost,allone"]
 
-  # ── JS/CSS lint + format (Biome - standalone binary, no node_modules) ───────
-  - repo: https://github.com/biomejs/pre-commit
-    rev: v0.6.1
+  # ── JS/CSS/Markdown lint + format (the Biome that package.json pins) ────────
+  - repo: local
     hooks:
       - id: biome-check
-        additional_dependencies: ["@biomejs/biome@2.5.11"]
+        name: biome check
+        language: system
+        entry: pnpm exec biome check --write --no-errors-on-unmatched --files-ignore-unknown=true
+        types_or: [javascript, jsx, ts, tsx, json, css, markdown]
 
   # ── TS toolchain (Next migration - lib/, app/, components/, tests/) ─────────
   - repo: local
@@ -83,6 +85,7 @@ repos:
       - id: trailing-whitespace
         exclude: '^(content/|\.venv/|\.pytest_cache/)'
       - id: check-yaml
+        args: [--allow-multiple-documents] # pnpm-lock.yaml holds two
       - id: check-json
       - id: check-added-large-files
         args: ["--maxkb=500"]
